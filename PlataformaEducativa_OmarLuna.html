@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma Educativa | Prof. Omar Luna Rangel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8faff;
+  --white:#ffffff;
+  --dark:#0f172a;
+  --slate:#1e293b;
+  --p1:#6366f1;--p1b:#4f46e5;
+  --p2:#ec4899;--p2b:#be185d;
+  --p3:#0ea5e9;--p3b:#0284c7;
+  --g1:#10b981;--r1:#ef4444;--o1:#f59e0b;
+  --txt:#374151;--txt2:#6b7280;
+  --bdr:rgba(0,0,0,.07);
+  --sh:0 4px 24px rgba(0,0,0,.08);
+  --sh2:0 20px 60px rgba(0,0,0,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+
+/* ─── SCROLL REVEAL ─── */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.sr.up{opacity:1;transform:translateY(0)}
+.sr-l{opacity:0;transform:translateX(-28px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.sr-l.up{opacity:1;transform:translateX(0)}
+.sr-r{opacity:0;transform:translateX(28px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.sr-r.up{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ─── HEADER ─── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);
+  padding:10px 28px;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 1px 12px rgba(0,0,0,.06);
+}
+.hbrand{display:flex;align-items:center;gap:14px}
+.hlogo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.htext{display:flex;flex-direction:column;gap:1px}
+.ht1{font-family:'Fraunces',sans-serif;font-size:15px;font-weight:700;color:var(--dark);line-height:1}
+.ht2{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--p1)}
+.ht3{font-size:9px;color:var(--txt2);letter-spacing:1px}
+.hnav{display:flex;gap:8px}
+.hnbtn{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .25s}
+.hnbtn-home{background:rgba(99,102,241,.1);color:var(--p1)}
+.hnbtn-home:hover{background:var(--p1);color:#fff}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;padding-top:72px}
+.page.on{display:block;animation:pgfade .45s both}
+@keyframes pgfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ─── HOME ─── */
+.hero{
+  min-height:calc(100vh - 72px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px 40px;text-align:center;position:relative;overflow:hidden;
+}
+/* animated mesh bg */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%,rgba(99,102,241,.12),transparent),
+    radial-gradient(ellipse 50% 40% at 80% 70%,rgba(236,72,153,.1),transparent),
+    radial-gradient(ellipse 40% 50% at 50% 10%,rgba(14,165,233,.08),transparent);
+  animation:meshPulse 8s ease-in-out infinite alternate;
+}
+@keyframes meshPulse{from{opacity:.6}to{opacity:1}}
+/* floating shapes */
+.fshape{position:absolute;border-radius:50%;filter:blur(40px);animation:fshapeFloat ease-in-out infinite;pointer-events:none}
+.fs1{width:320px;height:320px;background:rgba(99,102,241,.15);top:-80px;left:-60px;animation-duration:11s}
+.fs2{width:260px;height:260px;background:rgba(236,72,153,.12);bottom:-40px;right:-40px;animation-duration:9s}
+.fs3{width:200px;height:200px;background:rgba(14,165,233,.1);top:50%;right:8%;animation-duration:13s}
+@keyframes fshapeFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(15px,-15px) scale(1.05)}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 18px;border-radius:30px;
+  background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);
+  font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--p1);
+  text-transform:uppercase;margin-bottom:22px;position:relative;
+  animation:fadeUp .8s .1s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero h1{
+  font-family:'Fraunces',sans-serif;
+  font-size:clamp(36px,5.5vw,72px);font-weight:900;line-height:1.08;
+  color:var(--dark);margin-bottom:18px;position:relative;
+  animation:fadeUp .8s .2s both;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 50%,var(--p3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;animation:gradShift 4s linear infinite;
+}
+@keyframes gradShift{0%{background-position:0%}100%{background-position:200%}}
+.hero-sub{font-size:clamp(13px,2vw,17px);color:var(--txt2);max-width:520px;line-height:1.7;margin-bottom:48px;position:relative;animation:fadeUp .8s .3s both}
+
+/* ─── GRADE SELECTOR CARDS ─── */
+.gsel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;width:100%;position:relative;animation:fadeUp .8s .4s both}
+@media(max-width:680px){.gsel{grid-template-columns:1fr}}
+.gcard{
+  background:#fff;border-radius:22px;padding:30px 24px;
+  cursor:pointer;position:relative;overflow:hidden;
+  border:1.5px solid transparent;
+  box-shadow:var(--sh);
+  transition:all .4s cubic-bezier(.34,1.4,.64,1);
+  text-align:left;
+}
+.gcard:hover{transform:translateY(-10px) scale(1.02);box-shadow:var(--sh2)}
+.gc1:hover{border-color:rgba(99,102,241,.4)}
+.gc2:hover{border-color:rgba(236,72,153,.4)}
+.gc3:hover{border-color:rgba(14,165,233,.4)}
+.gcard-top-bar{height:4px;border-radius:4px;margin-bottom:22px}
+.gc1 .gcard-top-bar{background:linear-gradient(90deg,var(--p1),#818cf8)}
+.gc2 .gcard-top-bar{background:linear-gradient(90deg,var(--p2),#f9a8d4)}
+.gc3 .gcard-top-bar{background:linear-gradient(90deg,var(--p3),#7dd3fc)}
+.gcard-grade{font-family:'Fraunces',sans-serif;font-size:52px;font-weight:900;line-height:1;margin-bottom:4px}
+.gc1 .gcard-grade{background:linear-gradient(135deg,var(--p1),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gc2 .gcard-grade{background:linear-gradient(135deg,var(--p2),#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gc3 .gcard-grade{background:linear-gradient(135deg,var(--p3),#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gcard-title{font-size:17px;font-weight:800;color:var(--dark);margin-bottom:10px}
+.gcard-desc{font-size:12px;color:var(--txt2);line-height:1.6;margin-bottom:18px}
+.gcard-pills{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.gpill{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--txt)}
+.gpill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.gc1 .gpill-dot{background:var(--p1)}
+.gc2 .gpill-dot{background:var(--p2)}
+.gc3 .gpill-dot{background:var(--p3)}
+.gcard-btn{
+  width:100%;padding:11px;border-radius:14px;border:none;cursor:pointer;
+  font-size:13px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all .25s;color:#fff;
+}
+.gc1 .gcard-btn{background:linear-gradient(135deg,var(--p1),var(--p1b))}
+.gc2 .gcard-btn{background:linear-gradient(135deg,var(--p2),var(--p2b))}
+.gc3 .gcard-btn{background:linear-gradient(135deg,var(--p3),var(--p3b))}
+.gcard-btn:hover{transform:scale(1.04);filter:brightness(1.1)}
+.gcard-emoji{position:absolute;bottom:-10px;right:8px;font-size:72px;opacity:.07;line-height:1}
+
+/* ─── INNER LAYOUT ─── */
+.inner{max-width:980px;margin:0 auto;padding:36px 20px 80px}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt2);margin-bottom:24px;flex-wrap:wrap}
+.blink{color:var(--p1);font-weight:700;cursor:pointer;transition:opacity .2s}
+.blink:hover{opacity:.7}
+.bsep{opacity:.4}
+
+/* ─── GRADE BANNER ─── */
+.gbanner{border-radius:22px;padding:36px 32px;margin-bottom:32px;position:relative;overflow:hidden;color:#fff}
+.gb1{background:linear-gradient(135deg,var(--p1),var(--p1b),#818cf8)}
+.gb2{background:linear-gradient(135deg,var(--p2),var(--p2b),#f472b6)}
+.gb3{background:linear-gradient(135deg,var(--p3),var(--p3b),#38bdf8)}
+.gbanner::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.gb-eyebrow{font-size:10px;letter-spacing:3px;font-weight:700;opacity:.8;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1}
+.gb-h{font-family:'Fraunces',sans-serif;font-size:clamp(22px,4vw,42px);font-weight:900;margin-bottom:8px;position:relative;z-index:1;line-height:1.1}
+.gb-p{font-size:14px;opacity:.88;max-width:520px;line-height:1.6;position:relative;z-index:1}
+.gb-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.gbtag{padding:5px 13px;border-radius:20px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700;letter-spacing:.5px}
+.gb-icon{position:absolute;right:20px;bottom:-10px;font-size:120px;opacity:.12;z-index:0}
+
+/* ─── PROGRESS BAR ─── */
+.prog-bar-wrap{background:#fff;border-radius:16px;border:1px solid var(--bdr);padding:18px 22px;margin-bottom:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--sh)}
+.plbl{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--txt2);text-transform:uppercase;min-width:70px}
+.pbar{flex:1;min-width:120px;height:8px;background:rgba(0,0,0,.07);border-radius:10px;overflow:hidden}
+.pfill{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.34,1.2,.64,1);background:linear-gradient(90deg,var(--p1),var(--p2))}
+.ppct{font-family:'Fraunces',sans-serif;font-weight:700;font-size:18px;min-width:44px;text-align:right;color:var(--p1)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bdg{padding:4px 11px;border-radius:12px;font-size:10px;font-weight:700;background:rgba(0,0,0,.06);color:var(--txt2);transition:all .4s}
+.bdg.lit{background:rgba(245,158,11,.15);color:var(--o1);transform:scale(1.05)}
+
+/* ─── TOPIC TABS ─── */
+.topic-tabs{display:flex;gap:4px;margin-bottom:24px;background:rgba(0,0,0,.05);border-radius:16px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.topic-tabs::-webkit-scrollbar{display:none}
+.ttab{padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--txt2);transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+.ttab:hover{background:rgba(255,255,255,.7);color:var(--dark)}
+.ttab.on{background:#fff;color:var(--dark);box-shadow:0 2px 10px rgba(0,0,0,.09)}
+
+/* ─── SECTION ─── */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sec-icon{font-size:24px}
+.sec-title{font-family:'Fraunces',sans-serif;font-size:22px;font-weight:900;color:var(--dark)}
+.content-stack{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+
+/* ─── READING CARD ─── */
+.rcard{background:#fff;border-radius:18px;border:1px solid var(--bdr);box-shadow:var(--sh);overflow:hidden;transition:all .3s ease}
+.rcard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.rcard-head{padding:18px 22px 14px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:12px}
+.rcard-num{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.rcard-info{flex:1}
+.rcard-tag{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.rcard-title{font-size:15px;font-weight:800;color:var(--dark);line-height:1.3}
+.rcard-toggle{width:30px;height:30px;border-radius:8px;background:rgba(0,0,0,.05);border:none;cursor:pointer;font-size:14px;color:var(--txt2);transition:all .25s;display:flex;align-items:center;justify-content:center}
+.rcard-toggle:hover{background:rgba(0,0,0,.1)}
+.rcard-toggle.open{transform:rotate(180deg)}
+.rcard-body{display:none;padding:20px 22px;font-size:14px;color:var(--txt);line-height:1.85}
+.rcard-body.show{display:block;animation:pgfade .3s both}
+.rcard-body p{margin-bottom:12px}
+.rcard-body p:last-child{margin-bottom:0}
+.rcard-body strong{color:var(--dark);font-weight:700}
+.rcard-body ul{padding-left:20px;margin-bottom:12px}
+.rcard-body ul li{margin-bottom:6px}
+
+/* ─── VISUAL INFO CARD ─── */
+.vcard{background:#fff;border-radius:18px;border:1px solid var(--bdr);box-shadow:var(--sh);padding:24px;margin-bottom:14px}
+.vcard-title{font-size:15px;font-weight:800;color:var(--dark);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.drug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ditem{padding:16px 12px;border-radius:14px;text-align:center;transition:transform .25s,box-shadow .25s;cursor:default}
+.ditem:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.ditem-ico{font-size:32px;margin-bottom:8px;display:block}
+.ditem-name{font-size:13px;font-weight:800;color:var(--dark);margin-bottom:4px}
+.ditem-desc{font-size:11px;color:var(--txt2);line-height:1.4;margin-bottom:6px}
+.ditem-risk{display:inline-block;padding:2px 10px;border-radius:10px;font-size:10px;font-weight:700}
+.dr-a{background:rgba(239,68,68,.12);color:var(--r1)}
+.dr-b{background:rgba(245,158,11,.12);color:var(--o1)}
+.dr-c{background:rgba(99,102,241,.12);color:var(--p1)}
+
+/* ─── STATS ROW ─── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+.scard{background:#fff;border-radius:16px;border:1px solid var(--bdr);padding:18px 14px;text-align:center;box-shadow:var(--sh);transition:all .3s ease}
+.scard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.scard-num{font-family:'Fraunces',sans-serif;font-size:28px;font-weight:900;margin-bottom:4px}
+.scard-lbl{font-size:11px;color:var(--txt2);font-weight:600;line-height:1.3}
+
+/* ─── ACTIVITY CARD ─── */
+.acard{background:#fff;border-radius:16px;border:1px solid var(--bdr);padding:22px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:var(--sh);transition:all .3s}
+.acard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.acard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:2px 0 0 2px}
+.at1::before{background:linear-gradient(180deg,var(--p1),#818cf8)}
+.at2::before{background:linear-gradient(180deg,var(--p2),#f472b6)}
+.at3::before{background:linear-gradient(180deg,var(--p3),#38bdf8)}
+.acard-n{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--txt2);margin-bottom:6px}
+.acard-t{font-family:'Fraunces',sans-serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.acard-d{font-size:13px;color:var(--txt);line-height:1.7;margin-bottom:14px}
+.atextarea{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--bdr);font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--dark);resize:vertical;min-height:90px;transition:border-color .2s;background:rgba(0,0,0,.01)}
+.atextarea:focus{outline:none;border-color:var(--p1)}
+.abtn{padding:8px 20px;border-radius:20px;border:none;font-size:12px;font-weight:800;cursor:pointer;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;background:rgba(0,0,0,.06);color:var(--txt2);margin-top:10px}
+.abtn:hover{background:rgba(16,185,129,.15);color:var(--g1)}
+.abtn.done{background:rgba(16,185,129,.15);color:var(--g1)}
+
+/* ─── QUIZ ─── */
+.qwrap{background:#fff;border-radius:18px;border:1px solid var(--bdr);padding:24px;margin-bottom:14px;box-shadow:var(--sh)}
+.qwrap-title{font-size:15px;font-weight:800;color:var(--dark);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.qitem{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--bdr)}
+.qitem:last-of-type{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.qnum{font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--txt2);margin-bottom:6px}
+.qtext{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:12px;line-height:1.55}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:12px;border:1.5px solid var(--bdr);cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;background:rgba(0,0,0,.01)}
+.qopt:hover{border-color:var(--p1);background:rgba(99,102,241,.06);color:var(--p1)}
+.qopt.sel{border-color:var(--p1);background:rgba(99,102,241,.1);color:var(--p1);font-weight:700}
+.qopt.ok{border-color:var(--g1);background:rgba(16,185,129,.1);color:var(--g1)}
+.qopt.no{border-color:var(--r1);background:rgba(239,68,68,.08);color:var(--r1)}
+.qdot{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;flex-shrink:0;transition:background .2s}
+.qopt.sel .qdot,.qopt.ok .qdot{background:currentColor}
+.tf-row{display:flex;gap:10px}
+.tfbtn{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--bdr);background:transparent;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;color:var(--txt)}
+.tfbtn:hover{border-color:var(--p1);color:var(--p1)}
+.tfbtn.tv{border-color:var(--g1);background:rgba(16,185,129,.1);color:var(--g1)}
+.tfbtn.tf{border-color:var(--r1);background:rgba(239,68,68,.08);color:var(--r1)}
+.oa{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--bdr);font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--dark);resize:vertical;min-height:88px;transition:border-color .2s}
+.oa:focus{outline:none;border-color:var(--p1)}
+.qsubmit{padding:12px 28px;border-radius:25px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--p1),var(--p1b));color:#fff;font-size:14px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;transition:all .3s;margin-top:16px}
+.qsubmit:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(99,102,241,.4)}
+.qres{display:none;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:700;margin-top:12px;text-align:center}
+.qres.show{display:block;animation:pgfade .4s both}
+.qr-g{background:rgba(16,185,129,.12);border:1px solid var(--g1);color:var(--g1)}
+.qr-m{background:rgba(245,158,11,.1);border:1px solid var(--o1);color:var(--o1)}
+
+/* ─── REFLECTION BOX ─── */
+.rbox{background:linear-gradient(135deg,rgba(99,102,241,.06),rgba(236,72,153,.04));border:1.5px solid rgba(99,102,241,.2);border-radius:18px;padding:24px;margin-bottom:14px}
+.rbox-title{font-size:15px;font-weight:800;color:var(--p1);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.rq{font-size:13px;color:var(--dark);font-weight:600;padding:12px 16px;border-left:3px solid var(--p1);background:rgba(99,102,241,.04);border-radius:0 10px 10px 0;margin-bottom:10px;line-height:1.5}
+
+/* ─── DIVIDER ─── */
+.divider{display:flex;align-items:center;gap:12px;margin:28px 0 20px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--txt2)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;border-radius:14px;padding:12px 24px;font-size:14px;font-weight:700;z-index:600;transition:transform .4s cubic-bezier(.34,1.4,.64,1);white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:10px}
+@media(max-width:600px){header{padding:8px 14px}.inner{padding:20px 14px 60px}.topic-tabs{gap:2px}.ttab{padding:8px 12px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast">¡Guardado!</div>
+
+<header>
+  <div class="hbrand">
+    <div class="hlogo">📚</div>
+    <div class="htext">
+      <span class="ht1">Prof. Omar Luna Rangel</span>
+      <span class="ht2">Secundarias Técnicas</span>
+      <span class="ht3">Plataforma Educativa</span>
+    </div>
+  </div>
+  <div class="hnav">
+    <button class="hnbtn hnbtn-home" onclick="goHome()">⌂ Inicio</button>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div class="page on" id="pg-home">
+  <div class="hero">
+    <div class="fshape fs1"></div>
+    <div class="fshape fs2"></div>
+    <div class="fshape fs3"></div>
+    <div class="hero-eyebrow">🌱 Nueva Escuela Mexicana · Bienestar Integral</div>
+    <h1>Educación para<br><span class="grad">la vida y el futuro</span></h1>
+    <p class="hero-sub">Proyectos educativos sobre prevención de adicciones, acoso escolar y violencia de género. Contenido adaptado a cada grado de secundaria.</p>
+    <div class="gsel">
+      <div class="gcard gc1" onclick="enterGrade(1)">
+        <div class="gcard-emoji">🌱</div>
+        <div class="gcard-top-bar"></div>
+        <div class="gcard-grade">1°</div>
+        <div class="gcard-title">Primer Grado</div>
+        <div class="gcard-desc">Exploración y reconocimiento. Aprendo a identificar riesgos y a construir mi identidad con valores.</div>
+        <div class="gcard-pills">
+          <div class="gpill"><span class="gpill-dot"></span>¿Qué son las sustancias nocivas?</div>
+          <div class="gpill"><span class="gpill-dot"></span>Convivencia y respeto</div>
+          <div class="gpill"><span class="gpill-dot"></span>Igualdad entre todos</div>
+        </div>
+        <button class="gcard-btn">Entrar al proyecto →</button>
+      </div>
+      <div class="gcard gc2" onclick="enterGrade(2)">
+        <div class="gcard-emoji">🌿</div>
+        <div class="gcard-top-bar"></div>
+        <div class="gcard-grade">2°</div>
+        <div class="gcard-title">Segundo Grado</div>
+        <div class="gcard-desc">Comprensión y análisis. Profundizo en tipos de drogas, consecuencias del bullying y violencia de género.</div>
+        <div class="gcard-pills">
+          <div class="gpill"><span class="gpill-dot"></span>Tipos de drogas y efectos</div>
+          <div class="gpill"><span class="gpill-dot"></span>Bullying: tipos y consecuencias</div>
+          <div class="gpill"><span class="gpill-dot"></span>Violencia en el noviazgo</div>
+        </div>
+        <button class="gcard-btn">Entrar al proyecto →</button>
+      </div>
+      <div class="gcard gc3" onclick="enterGrade(3)">
+        <div class="gcard-emoji">🌳</div>
+        <div class="gcard-top-bar"></div>
+        <div class="gcard-grade">3°</div>
+        <div class="gcard-title">Tercer Grado</div>
+        <div class="gcard-desc">Reflexión crítica y acción. Me convierto en agente de cambio en mi escuela y comunidad.</div>
+        <div class="gcard-pills">
+          <div class="gpill"><span class="gpill-dot"></span>Adicciones y salud mental</div>
+          <div class="gpill"><span class="gpill-dot"></span>Activismo anti-bullying</div>
+          <div class="gpill"><span class="gpill-dot"></span>Derechos y justicia de género</div>
+        </div>
+        <button class="gcard-btn">Entrar al proyecto →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRADE PAGE -->
+<div class="page" id="pg-grade">
+  <div class="inner">
+    <div class="breadcrumb sr">
+      <span class="blink" onclick="goHome()">Inicio</span>
+      <span class="bsep">/</span>
+      <span id="bc-lbl">Grado</span>
+    </div>
+    <div class="sr d1" id="gbanner-wrap"></div>
+    <div class="prog-bar-wrap sr d2">
+      <span class="plbl">Progreso</span>
+      <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+      <span class="ppct" id="ppct">0%</span>
+      <div class="badges">
+        <span class="bdg" id="b1">🌱 Inicio</span>
+        <span class="bdg" id="b2">📖 Lector</span>
+        <span class="bdg" id="b3">✏️ Activo</span>
+        <span class="bdg" id="b4">🏆 Maestro</span>
+      </div>
+    </div>
+    <div class="topic-tabs sr d2" id="ttabs">
+      <button class="ttab on" onclick="switchTab('drogas',this)">🚭 Sustancias Nocivas</button>
+      <button class="ttab" onclick="switchTab('bullying',this)">🛡️ Acoso Escolar</button>
+      <button class="ttab" onclick="switchTab('genero',this)">💜 Violencia de Género</button>
+    </div>
+    <div id="tab-drogas"></div>
+    <div id="tab-bullying" style="display:none"></div>
+    <div id="tab-genero" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────
+// GLOBALS
+// ──────────────────────────────────
+let CG=1,PROG=0;
+
+// ──────────────────────────────────
+// NAV
+// ──────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(revealAll,120);
+}
+function goHome(){showPage('pg-home')}
+
+function enterGrade(g){
+  CG=g; PROG=0;
+  document.getElementById('bc-lbl').textContent=`${g}° Secundaria`;
+  renderBanner(g);
+  renderDrogas(g);
+  renderBullying(g);
+  renderGenero(g);
+  // reset tabs
+  document.querySelectorAll('.ttab').forEach((t,i)=>{t.classList.toggle('on',i===0)});
+  ['drogas','bullying','genero'].forEach((t,i)=>document.getElementById('tab-'+t).style.display=i?'none':'');
+  updateProg(0,true);
+  showPage('pg-grade');
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  ['drogas','bullying','genero'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=(t===name?'':'none');
+  });
+  setTimeout(revealAll,80);
+}
+
+// ──────────────────────────────────
+// PROGRESS
+// ──────────────────────────────────
+function updateProg(delta,reset){
+  if(reset){PROG=0}else{PROG=Math.min(100,PROG+delta)}
+  const colors={1:'linear-gradient(90deg,#6366f1,#ec4899)',2:'linear-gradient(90deg,#ec4899,#f472b6)',3:'linear-gradient(90deg,#0ea5e9,#38bdf8)'};
+  document.getElementById('pfill').style.background=colors[CG];
+  document.getElementById('pfill').style.width=PROG+'%';
+  document.getElementById('ppct').textContent=PROG+'%';
+  [[1,10],[2,35],[3,65],[4,100]].forEach(([i,t])=>{
+    document.getElementById('b'+i).classList.toggle('lit',PROG>=t);
+  });
+  if(delta>0&&!reset) showToast(PROG>=100?'🏆 ¡Proyecto completado! Eres increíble.':'⭐ ¡Muy bien! Sigue avanzando.');
+}
+function showToast(m){
+  const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ──────────────────────────────────
+// SCROLL REVEAL
+// ──────────────────────────────────
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');observer.unobserve(e.target);}});
+},{threshold:.08});
+function revealAll(){
+  document.querySelectorAll('.sr:not(.up),.sr-l:not(.up),.sr-r:not(.up)').forEach(el=>observer.observe(el));
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(revealAll,200));
+
+// ──────────────────────────────────
+// READING TOGGLE
+// ──────────────────────────────────
+function toggleRead(btn){
+  const body=btn.closest('.rcard').querySelector('.rcard-body');
+  const open=body.classList.toggle('show');
+  btn.classList.toggle('open',open);
+  btn.textContent=open?'▲':'▼';
+  if(open) updateProg(4);
+}
+
+// ──────────────────────────────────
+// QUIZ LOGIC
+// ──────────────────────────────────
+function pickOpt(el,grp,idx,ans){
+  document.querySelectorAll(`[data-grp="${grp}"]`).forEach(o=>o.classList.remove('sel','ok','no'));
+  el.classList.add('sel');
+}
+function pickTF(btn,grp,val){
+  btn.closest('.tf-row').querySelectorAll('.tfbtn').forEach(b=>b.classList.remove('tv','tf'));
+  btn.classList.add(val?'tv':'tf');
+}
+function submitMC(id,n){
+  let ok=0;
+  for(let i=0;i<n;i++){
+    const opts=document.querySelectorAll(`[data-grp="${id}-${i}"]`);
+    const sel=[...opts].find(o=>o.classList.contains('sel'));
+    if(sel){
+      const a=parseInt(sel.dataset.ans),c=parseInt(sel.dataset.idx);
+      opts[a].classList.add('ok');
+      if(c!==a) sel.classList.add('no'); else ok++;
+    }
+  }
+  const r=document.getElementById('r-'+id);
+  r.className='qres show '+(ok>=Math.ceil(n*.7)?'qr-g':'qr-m');
+  r.textContent=`${ok}/${n} correctas · ${ok>=Math.ceil(n*.7)?'¡Excelente dominio!':'¡Sigue repasando!'}`;
+  updateProg(10);
+}
+function submitTF(id){updateProg(8);showToast('✓ Cuestionario de V/F enviado');}
+function markDone(btn){
+  btn.classList.toggle('done');
+  btn.textContent=btn.classList.contains('done')?'✓ Completada':'Marcar completada';
+  updateProg(7);
+}
+
+// ──────────────────────────────────
+// HTML BUILDERS
+// ──────────────────────────────────
+function mcOpt(grp,idx,text,ans){
+  return `<div class="qopt" data-grp="${grp}" data-idx="${idx}" data-ans="${ans}" onclick="pickOpt(this,'${grp}',${idx},${ans})"><span class="qdot"></span>${text}</div>`;
+}
+function buildMC(id,title,questions){
+  return `<div class="qwrap sr"><div class="qwrap-title">❓ ${title}</div>
+  ${questions.map((q,i)=>`<div class="qitem">
+    <div class="qnum">Pregunta ${i+1}</div>
+    <div class="qtext">${q.q}</div>
+    <div class="qopts">${q.opts.map((o,j)=>mcOpt(`${id}-${i}`,j,o,q.a)).join('')}</div>
+  </div>`).join('')}
+  <button class="qsubmit" onclick="submitMC('${id}',${questions.length})">Enviar respuestas</button>
+  <div class="qres" id="r-${id}"></div></div>`;
+}
+function buildTF(id,title,questions){
+  return `<div class="qwrap sr"><div class="qwrap-title">✅ ${title} – Verdadero o Falso</div>
+  ${questions.map((q,i)=>`<div class="qitem">
+    <div class="qnum">Enunciado ${i+1}</div>
+    <div class="qtext">${q.q}</div>
+    <div class="tf-row">
+      <button class="tfbtn" onclick="pickTF(this,'${id}-${i}',true)">Verdadero</button>
+      <button class="tfbtn" onclick="pickTF(this,'${id}-${i}',false)">Falso</button>
+    </div>
+  </div>`).join('')}
+  <button class="qsubmit" onclick="submitTF('${id}')">Enviar respuestas</button></div>`;
+}
+function buildOpen(title,questions){
+  return `<div class="rbox sr"><div class="rbox-title">💭 ${title}</div>
+  ${questions.map(q=>`<div class="rq">${q}</div>
+  <textarea class="oa" placeholder="Escribe tu reflexión aquí..." onchange="updateProg(3)"></textarea><br><br>`).join('')}</div>`;
+}
+function buildActs(acts){
+  const cls=['at1','at2','at3'];
+  return acts.map((a,i)=>`<div class="acard ${cls[i%3]} sr">
+    <div class="acard-n">Actividad ${i+1}</div>
+    <div class="acard-t">${a.t}</div>
+    <div class="acard-d">${a.d}</div>
+    <textarea class="atextarea" placeholder="Desarrolla aquí tu actividad..." onchange="updateProg(3)"></textarea><br>
+    <button class="abtn" onclick="markDone(this)">Marcar completada</button>
+  </div>`).join('');
+}
+function rcard(num,tag,title,color,body){
+  return `<div class="rcard sr"><div class="rcard-head">
+    <div class="rcard-num" style="background:${color}">${num}</div>
+    <div class="rcard-info"><div class="rcard-tag" style="color:${color}">${tag}</div><div class="rcard-title">${title}</div></div>
+    <button class="rcard-toggle" onclick="toggleRead(this)">▼</button>
+  </div><div class="rcard-body">${body}</div></div>`;
+}
+
+// ──────────────────────────────────
+// BANNER
+// ──────────────────────────────────
+function renderBanner(g){
+  const d={
+    1:{cls:'gb1',tag:'Primer Grado · Nueva Escuela Mexicana',h:'Conócete y Cuídate',p:'Exploración inicial sobre sustancias nocivas, convivencia sana y la importancia de la igualdad. Primeros pasos en la construcción de una vida saludable y con valores.',tags:['Exploración','Valores','Identidad','Bienestar'],icon:'🌱'},
+    2:{cls:'gb2',tag:'Segundo Grado · Nueva Escuela Mexicana',h:'Comprende y Actúa',p:'Análisis profundo de los tipos de drogas, consecuencias del bullying y formas de violencia de género. Desarrolla habilidades de prevención y empatía.',tags:['Análisis','Prevención','Empatía','Decisiones'],icon:'🌿'},
+    3:{cls:'gb3',tag:'Tercer Grado · Nueva Escuela Mexicana',h:'Reflexiona y Transforma',p:'Pensamiento crítico sobre adicciones, salud mental, liderazgo anti-bullying y derechos de género. Conviértete en agente de cambio en tu comunidad.',tags:['Liderazgo','Acción','Derechos','Transformación'],icon:'🌳'}
+  };
+  const x=d[g];
+  document.getElementById('gbanner-wrap').innerHTML=`<div class="gbanner ${x.cls}">
+    <div class="gb-icon">${x.icon}</div>
+    <div class="gb-eyebrow">${x.tag}</div>
+    <div class="gb-h">${x.h}</div>
+    <div class="gb-p">${x.p}</div>
+    <div class="gb-tags">${x.tags.map(t=>`<span class="gbtag">${t}</span>`).join('')}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════
+// DROGAS CONTENT
+// ══════════════════════════════════════════════════════
+function renderDrogas(g){
+  const c={
+1:`
+<div class="sec-head sr"><span class="sec-icon">🚭</span><span class="sec-title">Proyecto 1° — ¿Qué son las sustancias nocivas?</span></div>
+<div class="stats-row">
+  <div class="scard sr d1"><div class="scard-num" style="color:#ef4444">1 de 5</div><div class="scard-lbl">adolescentes prueba drogas en secundaria</div></div>
+  <div class="scard sr d2"><div class="scard-num" style="color:#f59e0b">12 años</div><div class="scard-lbl">edad promedio de primer contacto con sustancias</div></div>
+  <div class="scard sr d3"><div class="scard-num" style="color:#10b981">90%</div><div class="scard-lbl">de adicciones son prevenibles con información temprana</div></div>
+</div>
+<div class="divider">Lecturas</div>
+<div class="content-stack">
+${rcard('01','Lectura · Conceptos básicos','¿Qué es una sustancia nociva?','#6366f1',`
+<p>Una <strong>sustancia nociva</strong> es cualquier producto que al ser consumido produce daños en el cuerpo, la mente o el comportamiento. Pueden ser legales o ilegales, naturales o artificiales, pero todas tienen algo en común: afectan negativamente la salud cuando se usan de forma inadecuada o repetida.</p>
+<p>Se clasifican en tres grandes grupos: <strong>drogas ilegales</strong> (marihuana, cocaína, cristal), <strong>drogas legales de uso incorrecto</strong> (alcohol y tabaco) y <strong>sustancias domésticas inhaladas</strong> (pegamentos, solventes).</p>
+<p>El cerebro adolescente es especialmente vulnerable porque aún está en desarrollo. Las sustancias nocivas interfieren con ese proceso y pueden causar daños permanentes en la memoria, concentración y regulación emocional.</p>
+<p>La adicción no ocurre de un día para otro. Comienza con <strong>curiosidad o presión social</strong>, continúa con uso ocasional y puede volverse dependencia: cuando el cuerpo o la mente "necesitan" la sustancia para funcionar con normalidad.</p>`)}
+${rcard('02','Lectura · Neurociencia básica','El cerebro adolescente y las drogas','#6366f1',`
+<p>El cerebro humano no termina de desarrollarse hasta los 25 años aproximadamente. Durante la adolescencia, la región encargada de tomar decisiones —la <strong>corteza prefrontal</strong>— está "en construcción". Por eso los adolescentes tienden a buscar emociones intensas y subestimar riesgos.</p>
+<p>Cuando una droga entra al organismo actúa sobre el <strong>sistema de recompensa cerebral</strong>, que libera dopamina (una sustancia relacionada con el placer). Las drogas "engañan" este sistema haciendo que se libere mucha más dopamina de lo normal, creando una sensación artificial e intensa de bienestar.</p>
+<p>Después de ese "pico", el cerebro necesita cada vez más cantidad de la sustancia para sentir el mismo efecto. Así comienza la <strong>tolerancia</strong>, que es el primer paso hacia la adicción. En adolescentes, este proceso puede ocurrir en semanas o pocos meses, mucho más rápido que en adultos.</p>
+<p>Otro efecto grave: las drogas alteran el desarrollo del cerebro de maneras que pueden ser permanentes, afectando la capacidad de concentración, aprendizaje y regulación emocional durante toda la vida.</p>`)}
+${rcard('03','Lectura · Narrativa','Historia: El día que Jorge dijo no','#6366f1',`
+<p>Jorge tenía 12 años cuando llegó a la secundaria. Era el más nuevo del grupo y quería ser aceptado. Un día, unos chicos mayores lo invitaron a la cancha después de clases.</p>
+<p>"Inténtalo una vez, solo para ver", le dijo uno de ellos, ofreciéndole un cigarro. "Si no lo haces, no eres de los nuestros."</p>
+<p>Jorge sintió el corazón acelerarse. Había escuchado en casa que esas cosas hacían daño. Pero también quería pertenecer, tener amigos, no ser "el raro nuevo".</p>
+<p>Respiró hondo. "No gracias", dijo finalmente, mirando al chico directamente. "No es para mí."</p>
+<p>Hubo risas burlonas. Jorge las escuchó mientras caminaba de regreso al salón. Al día siguiente, uno de esos mismos chicos se le acercó en el recreo.</p>
+<p>"Estuvo bien lo de ayer", le dijo en voz baja. "Yo tampoco quería hacerlo. Pero no supe cómo decir que no."</p>
+<p>Esa semana, Jorge hizo su mejor amigo en la escuela. Y aprendió que decir no a veces abre puertas que decir sí cierra para siempre.</p>`)}
+${rcard('04','Lectura · Información','El alcohol: la droga más normalizada','#6366f1',`
+<p>Cuando hablamos de drogas, muchos piensan en sustancias ilegales. Pero el <strong>alcohol</strong> es la droga más consumida en México y una de las más dañinas a nivel mundial.</p>
+<p>El alcohol es un <strong>depresor del sistema nervioso</strong>. En dosis bajas produce desinhibición y aparente relajación. En dosis mayores afecta la coordinación, el juicio y la memoria. En niveles muy altos puede causar coma y muerte.</p>
+<p>Para adolescentes, el alcohol tiene riesgos específicos: interfiere directamente con el desarrollo del hipocampo (región del cerebro clave para la memoria y el aprendizaje), aumenta el riesgo de conductas peligrosas y acelera el desarrollo de la dependencia.</p>
+<p>Uno de sus mayores peligros es la <strong>normalización social</strong>: aparece en publicidad, celebraciones y eventos familiares como algo natural, lo que hace que los jóvenes no perciban el riesgo real. Sin embargo, la dependencia al alcohol es una enfermedad médicamente reconocida que requiere tratamiento profesional.</p>`)}
+</div>
+
+<div class="divider">Tipos de sustancias — Guía visual</div>
+<div class="vcard sr">
+  <div class="vcard-title">🔍 Sustancias nocivas comunes y niveles de riesgo</div>
+  <div class="drug-grid">
+    <div class="ditem" style="background:rgba(239,68,68,.07)"><span class="ditem-ico">🍺</span><div class="ditem-name">Alcohol</div><div class="ditem-desc">Daña hígado, cerebro y corazón. Muy adictivo</div><span class="ditem-risk dr-a">Riesgo muy alto</span></div>
+    <div class="ditem" style="background:rgba(100,116,139,.07)"><span class="ditem-ico">🚬</span><div class="ditem-name">Tabaco / Vaping</div><div class="ditem-desc">Cáncer de pulmón, enfermedades cardiovasculares</div><span class="ditem-risk dr-a">Riesgo alto</span></div>
+    <div class="ditem" style="background:rgba(245,158,11,.07)"><span class="ditem-ico">🌿</span><div class="ditem-name">Marihuana</div><div class="ditem-desc">Afecta memoria, concentración y desarrollo</div><span class="ditem-risk dr-b">Riesgo medio-alto</span></div>
+    <div class="ditem" style="background:rgba(239,68,68,.1)"><span class="ditem-ico">💊</span><div class="ditem-name">Pastillas sin receta</div><div class="ditem-desc">Dependencia química, daño a órganos vitales</div><span class="ditem-risk dr-a">Riesgo alto</span></div>
+    <div class="ditem" style="background:rgba(99,102,241,.07)"><span class="ditem-ico">🧪</span><div class="ditem-name">Inhalantes</div><div class="ditem-desc">Muerte súbita posible desde la primera vez</div><span class="ditem-risk dr-a">⚠️ Extremo</span></div>
+    <div class="ditem" style="background:rgba(16,185,129,.07)"><span class="ditem-ico">☕</span><div class="ditem-name">Cafeína excesiva</div><div class="ditem-desc">Ansiedad, insomnio, palpitaciones cardíacas</div><span class="ditem-risk dr-c">Precaución</span></div>
+  </div>
+</div>
+
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'El semáforo personal de decisiones',d:'Crea un "semáforo" personal. En VERDE escribe 3 actividades saludables que disfrutas. En AMARILLO, 3 situaciones que podrían ser riesgosas si no tienes cuidado. En ROJO, 3 situaciones que definitivamente debes evitar. Reflexiona sobre qué factores te ayudan a quedarte en el verde.'},
+  {t:'Carta a mi yo futuro',d:'Escribe una carta dirigida a ti mismo dentro de 5 años. Habla sobre tus metas, lo que quieres lograr en la vida, quién quieres ser y por qué cuidar tu salud hoy es fundamental para ese futuro que deseas construir.'},
+  {t:'El árbol de decisiones',d:'Dibuja o describe un árbol donde en la raíz está la situación "Me ofrecen probar algo desconocido". En las ramas dibuja las preguntas que te harías, las personas a quienes recurrirías, las posibles consecuencias de cada camino y cómo elegirías el camino correcto.'}
+])}
+
+<div class="divider">Cuestionarios</div>
+${buildMC('d1a','Cuestionario de opción múltiple — Sustancias nocivas',[
+  {q:'¿Por qué el cerebro adolescente es especialmente vulnerable a las drogas?',opts:['Porque produce más dopamina de forma natural','Porque aún está en desarrollo hasta los 25 años','Porque es más inteligente y curioso','Porque tiene más neuronas activas'],a:1},
+  {q:'¿Qué es la "tolerancia" en el contexto del consumo de drogas?',opts:['El respeto hacia quienes consumen','Necesitar cada vez más cantidad para sentir el mismo efecto','La capacidad de rechazar sustancias','Haber probado varios tipos de drogas'],a:1},
+  {q:'¿Cuál es el primer paso en el desarrollo de una adicción?',opts:['La sobredosis inicial','El uso diario obligatorio','La curiosidad o la presión social','La dependencia física total'],a:2},
+  {q:'¿Qué sustancia química relacionada con el placer afectan principalmente las drogas?',opts:['Adrenalina','Serotonina','Dopamina','Melatonina'],a:2},
+  {q:'¿Cuál de estas sustancias puede causar muerte desde la primera vez que se usa?',opts:['El tabaco','El alcohol','La marihuana','Los inhalantes'],a:3}
+])}
+${buildTF('d1b','Cuestionario — Sustancias nocivas',[
+  {q:'El alcohol es una droga legal que no puede causar adicción.'},
+  {q:'El cerebro adolescente termina su desarrollo alrededor de los 25 años.'},
+  {q:'Una sola exposición a una droga puede desencadenar daños cerebrales.'},
+  {q:'Decir "no" a las drogas siempre significa perder amigos.'},
+  {q:'Los inhalantes caseros son considerados de riesgo extremo.'}
+])}
+${buildOpen('Preguntas de reflexión — Sustancias y decisiones',[
+  '¿Qué harías si un amigo cercano te presionara para probar alguna sustancia? ¿Cómo le responderías exactamente?',
+  '¿Crees que hay diferencia entre una droga "suave" y una "fuerte"? ¿Por qué sí o por qué no?',
+  '¿Qué actividades saludables te producen bienestar o placer genuino? ¿Cómo podrías cultivarlas más en tu vida diaria?'
+])}`,
+
+2:`
+<div class="sec-head sr"><span class="sec-icon">⚠️</span><span class="sec-title">Proyecto 2° — Tipos de drogas y sus efectos en la salud</span></div>
+<div class="stats-row">
+  <div class="scard sr d1"><div class="scard-num" style="color:#ef4444">72%</div><div class="scard-lbl">de adictos iniciaron consumo en la adolescencia</div></div>
+  <div class="scard sr d2"><div class="scard-num" style="color:#ec4899">3er lugar</div><div class="scard-lbl">México en consumo juvenil de drogas en Latinoamérica</div></div>
+  <div class="scard sr d3"><div class="scard-num" style="color:#6366f1">6 meses</div><div class="scard-lbl">puede tardar en generar dependencia en un joven</div></div>
+</div>
+<div class="divider">Lecturas</div>
+<div class="content-stack">
+${rcard('01','Lectura · Clasificación','Tipos de drogas según su efecto en el sistema nervioso','#ec4899',`
+<p>Las drogas se clasifican en tres categorías según su efecto sobre el sistema nervioso central:</p>
+<p><strong>1. Depresoras:</strong> Reducen la actividad cerebral. Incluyen alcohol, tranquilizantes, opioides (heroína, morfina) e inhalables. Producen somnolencia y pérdida de coordinación. En dosis altas pueden detener la respiración.</p>
+<p><strong>2. Estimulantes:</strong> Aceleran la actividad cerebral. Incluyen cocaína, cristal (metanfetamina), anfetaminas y nicotina. Producen euforia, insomnio y taquicardia. El abuso crónico daña el corazón y puede causar psicosis.</p>
+<p><strong>3. Alucinógenas:</strong> Distorsionan la percepción de la realidad. Incluyen LSD y hongos psilocibios. Pueden causar alucinaciones intensas, ataques de pánico y episodios psicóticos que persisten semanas después del consumo.</p>
+<p>Algunas drogas como la marihuana combinan efectos de más de una categoría, lo que hace más impredecible su impacto. El cristal (metanfetamina) es considerada por expertos la droga de mayor capacidad destructiva para el cerebro adolescente por su velocidad de acción y potencia adictiva.</p>`)}
+${rcard('02','Lectura · Análisis profundo','El cristal: devastación en el cerebro joven','#ec4899',`
+<p>La metanfetamina, conocida como "cristal" o "ice", es una de las drogas más devastadoras que existe, especialmente para los adolescentes. En México su consumo entre jóvenes ha aumentado de manera alarmante.</p>
+<p>El cristal produce euforia y energía intensas que duran horas, pero el "bajón" posterior es severo: depresión profunda, agotamiento extremo y deseo urgente de consumir más. Este ciclo de placer-caída atrapa a los usuarios con rapidez.</p>
+<p><strong>Efectos físicos del consumo crónico:</strong> pérdida extrema de peso, deterioro dental severo ("boca de cristal"), envejecimiento acelerado de la piel, lesiones en la piel por rascado compulsivo (los usuarios sienten que hay insectos bajo su piel) y daño cerebral que puede ser permanente.</p>
+<p><strong>Efectos mentales:</strong> paranoia intensa, alucinaciones visuales y auditivas, comportamiento agresivo e impulsivo, y psicosis que puede durar años o volverse permanente incluso después de dejar de consumir.</p>
+<p>Lo que hace especialmente peligroso al cristal en contexto escolar es su precio relativamente bajo y su creciente disponibilidad. Muchos jóvenes creen que "probar una vez" no tiene consecuencias. La realidad es que el daño puede comenzar desde el primer consumo.</p>`)}
+${rcard('03','Lectura · Salud','Marihuana: mitos y realidades para adolescentes','#ec4899',`
+<p>La marihuana es la droga ilegal más consumida entre adolescentes mexicanos. Existe mucha desinformación sobre ella, tanto que la sobredimensiona como que la minimiza. Aquí los datos científicos actuales.</p>
+<p><strong>Lo que sí es cierto:</strong> La marihuana contiene THC, una sustancia que actúa directamente sobre el sistema endocannabinoide del cerebro, que está involucrado en el desarrollo cognitivo durante la adolescencia. El consumo frecuente durante la adolescencia se asocia con: disminución del coeficiente intelectual (hasta 8 puntos en consumidores crónicos que empezaron antes de los 18), problemas de memoria de trabajo, menor motivación y mayor riesgo de desarrollar psicosis en personas con predisposición genética.</p>
+<p><strong>El mito de "es natural, entonces no daña":</strong> El arsénico es natural. El veneno de cobra es natural. La naturalidad de una sustancia no determina su seguridad. Lo que determina si una sustancia hace daño es cómo actúa en el cuerpo, y el THC actúa sobre regiones cerebrales en pleno desarrollo durante la adolescencia.</p>
+<p><strong>Lo que dicen los estudios:</strong> El uso de marihuana en adultos tiene riesgos menores que en adolescentes precisamente porque el cerebro adulto ya terminó su desarrollo. Esto no la hace "inocua" en adultos, pero el daño en adolescentes es significativamente mayor.</p>`)}
+${rcard('04','Lectura · Contexto social','Vaping y cigarros electrónicos: la "nueva" trampa','#ec4899',`
+<p>Los cigarros electrónicos y dispositivos de vapeo se comercializaron inicialmente como alternativa "más segura" al cigarro tradicional. Sin embargo, la evidencia científica de los últimos años pinta un panorama muy diferente.</p>
+<p>La mayoría de los líquidos de vapeo contienen nicotina —altamente adictiva— y otras sustancias químicas cuyo efecto a largo plazo aún se estudia. La <strong>EVALI</strong> (lesión pulmonar asociada al vapeo) envió a miles de jóvenes a hospitales en varios países.</p>
+<p>El problema del vapeo entre adolescentes es su mercadotecnia deliberadamente atractiva: sabores de frutas y dulces, dispositivos de colores llamativos similares a dispositivos USB, y presencia masiva en redes sociales. No es accidental: está diseñado para captar usuarios jóvenes.</p>
+<p>La nicotina del vapeo crea dependencia igual de rápida que el cigarro tradicional. Los adolescentes que vapean tienen mayor probabilidad de comenzar a fumar cigarros convencionales. Y las vías respiratorias en desarrollo de los jóvenes son especialmente vulnerables a los productos químicos inhalados.</p>`)}
+</div>
+<div class="divider">Órganos afectados por cada droga — Guía visual</div>
+<div class="vcard sr">
+  <div class="vcard-title">🫁 ¿Qué órganos daña cada sustancia?</div>
+  <div class="drug-grid">
+    <div class="ditem" style="background:rgba(239,68,68,.07)"><span class="ditem-ico">🍺</span><div class="ditem-name">Alcohol</div><div class="ditem-desc">Hígado, cerebro, corazón, páncreas, sistema inmune</div><span class="ditem-risk dr-a">Órganos múltiples</span></div>
+    <div class="ditem" style="background:rgba(100,116,139,.07)"><span class="ditem-ico">💎</span><div class="ditem-name">Cristal/Cocaína</div><div class="ditem-desc">Cerebro, corazón, pulmones, tabique nasal, piel</div><span class="ditem-risk dr-a">Muerte súbita</span></div>
+    <div class="ditem" style="background:rgba(245,158,11,.07)"><span class="ditem-ico">🌿</span><div class="ditem-name">Marihuana</div><div class="ditem-desc">Cerebro (memoria, motivación), pulmones</div><span class="ditem-risk dr-b">Daño crónico</span></div>
+    <div class="ditem" style="background:rgba(99,102,241,.07)"><span class="ditem-ico">🧪</span><div class="ditem-name">Inhalantes</div><div class="ditem-desc">Cerebro, hígado, riñones, corazón</div><span class="ditem-risk dr-a">Muerte 1ª vez</span></div>
+    <div class="ditem" style="background:rgba(239,68,68,.1)"><span class="ditem-ico">💉</span><div class="ditem-name">Heroína/Opioides</div><div class="ditem-desc">Sistema nervioso, pulmones, sistema inmune</div><span class="ditem-risk dr-a">Sobredosis fatal</span></div>
+    <div class="ditem" style="background:rgba(14,165,233,.07)"><span class="ditem-ico">💨</span><div class="ditem-name">Vaping</div><div class="ditem-desc">Pulmones, vías respiratorias, sistema cardiovascular</div><span class="ditem-risk dr-b">Lesión pulmonar</span></div>
+  </div>
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Reporte científico estudiantil',d:'Elige uno de los tipos de drogas mencionados en las lecturas y elabora un reporte científico breve. Incluye: qué es la sustancia, cómo actúa en el cuerpo, qué órganos daña, síntomas de consumo y abuso, y si existe tratamiento para la adicción. Cita al menos dos datos concretos de las lecturas.'},
+  {t:'Campaña de prevención escolar',d:'Diseña una campaña de prevención dirigida a estudiantes de tu edad. Crea: nombre de la campaña, slogan de máximo 10 palabras, tres mensajes clave que incluirías, el medio de difusión que usarías (redes, cartel, video, podcast escolar) y justifica por qué ese medio llegaría mejor a tu audiencia.'},
+  {t:'Análisis de la normalización social',d:'Observa durante una semana la publicidad de alcohol y tabaco en tu entorno: televisión, redes sociales, espectaculares, eventos. Registra lo que encuentras y reflexiona: ¿cómo presenta esa publicidad estas sustancias? ¿Muestra sus riesgos? ¿A quién va dirigida? ¿Qué estrategias usa para hacerlas atractivas?'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('d2a','Cuestionario de opción múltiple — Tipos de drogas',[
+  {q:'¿A qué categoría pertenece el alcohol según su efecto en el sistema nervioso?',opts:['Estimulante','Alucinógeno','Depresor del sistema nervioso','Opioide sintético'],a:2},
+  {q:'¿Qué efecto específico tiene el cristal que lo hace especialmente peligroso?',opts:['Es barato y fácil de conseguir','Produce euforia intensa seguida de depresión severa que genera dependencia rápida','Sus efectos duran muy poco tiempo','Es imposible detectar en el cuerpo'],a:1},
+  {q:'¿Qué mito sobre la marihuana desmiente la lectura?',opts:['Que es adictiva','Que "ser natural" significa que no hace daño','Que afecta la memoria','Que es ilegal'],a:1},
+  {q:'¿Por qué el vapeo fue diseñado para atraer a jóvenes según la lectura?',opts:['Por error de los fabricantes','Por demanda de los propios jóvenes','Por mercadotecnia deliberada con sabores, colores y presencia en redes sociales','Para competir con el cigarro tradicional'],a:2},
+  {q:'¿Qué daño en el coeficiente intelectual se asocia con el consumo crónico de marihuana antes de los 18 años?',opts:['Sin efecto demostrado','Hasta 8 puntos de disminución','Solo 1-2 puntos','Mejora el CI en algunos casos'],a:1}
+])}
+${buildTF('d2b','Cuestionario — Drogas y salud',[
+  {q:'Las drogas depresoras aceleran la actividad del sistema nervioso.'},
+  {q:'El daño cerebral del cristal puede ser permanente incluso después de dejar de consumir.'},
+  {q:'Los jóvenes desarrollan dependencia a las drogas más lentamente que los adultos.'},
+  {q:'El vapeo puede causar lesiones pulmonares graves en adolescentes.'},
+  {q:'La marihuana puede incrementar el riesgo de psicosis en personas con predisposición genética.'}
+])}
+${buildOpen('Preguntas de reflexión — Drogas y sociedad',[
+  '¿Por qué crees que el alcohol, siendo tan peligroso, está permitido legalmente? ¿Tiene sentido esa distinción con otras drogas?',
+  '¿Cómo responderías a alguien que dice "la marihuana es natural, entonces no hace daño"? ¿Qué argumentos usarías?',
+  '¿Qué harías si descubrieras que un familiar o amigo cercano tiene un problema con el consumo de alguna sustancia?'
+])}`,
+
+3:`
+<div class="sec-head sr"><span class="sec-icon">🧠</span><span class="sec-title">Proyecto 3° — Adicciones, salud mental y agencia comunitaria</span></div>
+<div class="stats-row">
+  <div class="scard sr d1"><div class="scard-num" style="color:#ef4444">50%</div><div class="scard-lbl">de trastornos mentales inician antes de los 14 años</div></div>
+  <div class="scard sr d2"><div class="scard-num" style="color:#0ea5e9">80%</div><div class="scard-lbl">de adictos presentan también trastorno mental</div></div>
+  <div class="scard sr d3"><div class="scard-num" style="color:#10b981">90%</div><div class="scard-lbl">de adicciones son prevenibles con información y entorno protector</div></div>
+</div>
+<div class="divider">Lecturas</div>
+<div class="content-stack">
+${rcard('01','Lectura · Salud mental','Adicciones y salud mental: una relación inevitable','#0ea5e9',`
+<p>Durante décadas, las adicciones y los trastornos mentales se trataron como problemas separados. Hoy sabemos que están profundamente interconectados: hasta el 80% de personas con adicciones severas presentan también algún trastorno de salud mental como depresión, ansiedad, TEPT o trastorno bipolar.</p>
+<p>Esta relación funciona en <strong>dos direcciones</strong>. Por un lado, personas con problemas de salud mental a veces usan sustancias como "automedicación": calman la ansiedad con alcohol o combaten la depresión con estimulantes. Esto alivia temporalmente el síntoma pero agrava el problema subyacente.</p>
+<p>Por otro lado, el consumo prolongado de drogas puede <strong>generar</strong> trastornos mentales. El abuso de marihuana se asocia con mayor riesgo de psicosis en predispuestos. El cristal puede causar psicosis permanente. El alcoholismo crónico genera depresión severa.</p>
+<p>Las señales de alerta para buscar ayuda incluyen: cambios repentinos de comportamiento, aislamiento, descenso en rendimiento escolar, cambios en sueño y alimentación, y pérdida de interés en actividades que antes disfrutaba. Ninguna de estas señales debe ignorarse.</p>`)}
+${rcard('02','Lectura · Sociología','Comunidades que protegen: el rol del entorno','#0ea5e9',`
+<p>La investigación en prevención demuestra que el entorno importa tanto como el individuo. Un joven con factores de riesgo puede no desarrollar adicción si vive en un entorno protector. Y uno sin factores de riesgo individuales puede desarrollar problemas si su entorno es vulnerable.</p>
+<p><strong>Factores protectores comunitarios:</strong> espacios recreativos seguros y accesibles, actividades deportivas y culturales disponibles, vínculos fuertes con adultos de confianza (maestros, familiares), normas comunitarias claras contra el consumo, y acceso a servicios de salud mental.</p>
+<p><strong>Factores de riesgo comunitarios:</strong> disponibilidad fácil de sustancias, normalización del consumo en el entorno familiar o social, violencia en el vecindario, pobreza extrema y falta de oportunidades de desarrollo.</p>
+<p>Los jóvenes no son receptores pasivos: pueden ser <strong>agentes de cambio</strong>. Los programas de prevención entre pares —donde jóvenes informan a jóvenes— son más efectivos que los de adultos a jóvenes en muchos contextos. Tu escuela puede ser uno de esos espacios protectores clave.</p>`)}
+${rcard('03','Lectura · Política pública','¿Cómo responde México ante las adicciones?','#0ea5e9',`
+<p>México cuenta con un sistema de atención a las adicciones que incluye los <strong>Centros de Atención Primaria en Adicciones (CAPA)</strong>, los <strong>Centros de Integración Juvenil (CIJ)</strong> y la Línea de la Vida (800 911 2000), que ofrece orientación gratuita las 24 horas.</p>
+<p>Sin embargo, la capacidad instalada sigue siendo insuficiente para la magnitud del problema. Solo una fracción de quienes necesitan tratamiento logra acceder a él. Las barreras incluyen: estigma social, desconocimiento de los servicios disponibles, costos de transporte, y falta de personal capacitado en comunidades rurales.</p>
+<p>La <strong>prevención</strong> es más eficiente que el tratamiento: por cada peso invertido en prevención se ahorran varios en tratamiento, hospitalización y consecuencias sociales. Por eso, la educación en prevención de adicciones en secundaria es una de las intervenciones con mayor retorno social documentado.</p>
+<p>Como ciudadano y estudiante, conocer estos servicios te permite: usarlos si los necesitas, informar a otros sobre su existencia, y exigir que las políticas públicas los fortalezcan. El conocimiento es poder.</p>`)}
+${rcard('04','Lectura · Testimonio','El camino de regreso','#0ea5e9',`
+<p>"Empecé a los 14. Parecía que todo en mi vida estaba mal: mis padres peleaban constantemente, no entendía nada en la escuela y no tenía amigos reales. Alguien me ofreció marihuana en la esquina de la escuela y me dijo que me haría sentir mejor."</p>
+<p>"Al principio funcionó. O al menos eso creía. Me sentía más relajado, las cosas me importaban menos. Pero después de unos meses, necesitaba fumar solo para sentirme 'normal'. Si no lo hacía, todo se sentía más oscuro que antes."</p>
+<p>"A los 16 ya consumía otras cosas. Perdí dos años que no recuerdo bien. Reprobé, perdí amigos, casi pierdo a mi familia."</p>
+<p>"Lo que me salvó fue que un maestro notó que algo pasaba. No me regañó. Me preguntó cómo estaba. Esa pregunta simple fue lo que cambió todo."</p>
+<p>"Hoy tengo 20 años y llevo 3 sin consumir. No fue fácil. Recaí varias veces. Pero aprendí que pedir ayuda no es debilidad: es lo más valiente que puedes hacer. Y que recuperarse es posible."</p>
+<p><em>— Testimonio anónimo compartido con autorización</em></p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Mapa comunitario de riesgos y recursos',d:'Crea un mapa de tu comunidad identificando: 3 factores de riesgo existentes (lugares o situaciones peligrosas), 3 factores protectores actuales (espacios seguros, personas de confianza, servicios) y 2 propuestas concretas para fortalecer los factores protectores. Sé específico con nombres de lugares y personas.'},
+  {t:'Programa de prevención entre pares',d:'Diseña un programa de prevención que tú, como joven, podrías implementar en tu escuela. Incluye: nombre del programa, objetivo principal medible, 3 actividades específicas (con materiales y tiempo estimado), aliados que necesitarías dentro de la escuela y cómo medirías el impacto al final del ciclo.'},
+  {t:'Ensayo crítico sobre las adicciones',d:'Escribe un ensayo de mínimo 300 palabras respondiendo: ¿Es la adicción una enfermedad, un problema moral o una elección? ¿Cómo debería responder la sociedad ante personas con adicciones: con castigo, con tratamiento o con prevención? Argumenta con evidencia de las lecturas y reflexión propia.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('d3a','Cuestionario de opción múltiple — Adicciones y sociedad',[
+  {q:'¿Qué es la "automedicación" en el contexto de adicciones y salud mental?',opts:['Tomar medicamentos sin receta médica general','Usar sustancias para aliviar síntomas de un trastorno mental no tratado','Administrarse tratamiento de rehabilitación solo','Consumir suplementos vitamínicos diariamente'],a:1},
+  {q:'¿Por qué los programas de prevención entre pares son más efectivos?',opts:['Son más baratos de implementar','Los jóvenes tienen más credibilidad y conexión con otros jóvenes que los adultos','Duran menos tiempo y son más dinámicos','Usan tecnología más moderna'],a:1},
+  {q:'¿Qué servicio gratuito de atención a adicciones menciona la lectura?',opts:['Cruz Roja Nacional','Línea de la Vida 800 911 2000','IMSS directo','Clínica municipal'],a:1},
+  {q:'¿Qué porcentaje de personas con adicciones severas también tiene trastorno mental?',opts:['20%','50%','80%','100%'],a:2},
+  {q:'¿Qué fue lo que inició el cambio en el testimonio de la lectura 4?',opts:['Un castigo severo','Que le quitaron las sustancias','Un maestro que le preguntó cómo estaba','Un programa escolar obligatorio'],a:2}
+])}
+${buildTF('d3b','Cuestionario — Salud mental y comunidad',[
+  {q:'El entorno comunitario puede influir tanto como los factores individuales en el desarrollo de adicciones.'},
+  {q:'Pedir ayuda ante una adicción es señal de debilidad personal.'},
+  {q:'Los Centros de Integración Juvenil ofrecen atención a problemas de adicciones.'},
+  {q:'La prevención de adicciones tiene menor retorno social que el tratamiento.'},
+  {q:'Los jóvenes pueden actuar como agentes de cambio en la prevención de adicciones.'}
+])}
+${buildOpen('Preguntas de reflexión — Adicciones, comunidad y futuro',[
+  '¿Qué factores de tu propio entorno consideras protectores? ¿Qué factores de riesgo identificas?',
+  '¿Cómo crees que debería tratar la sociedad a las personas que luchan contra una adicción? ¿Con comprensión, con sanción o con ambas?',
+  '¿Qué harías tú esta semana, concretamente, para fortalecer un factor protector en tu escuela o comunidad?'
+])}`
+  };
+  document.getElementById('tab-drogas').innerHTML=c[g]||'<p>Contenido no disponible.</p>';
+  setTimeout(revealAll,100);
+}
+
+// ══════════════════════════════════════════════════════
+// BULLYING CONTENT
+// ══════════════════════════════════════════════════════
+function renderBullying(g){
+  const c={
+1:`
+<div class="sec-head sr"><span class="sec-icon">🤝</span><span class="sec-title">Proyecto 1° — Convivencia sana y respeto mutuo</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Conceptos','¿Qué es el acoso escolar?','#6366f1',`
+<p>El <strong>acoso escolar (bullying)</strong> es cuando una persona o grupo maltrata repetidamente a otra que no puede defenderse fácilmente. Lo que lo distingue de un conflicto normal es el <strong>desequilibrio de poder</strong> y la <strong>repetición</strong>: no es una pelea entre iguales sino un patrón sostenido de maltrato.</p>
+<p>El bullying puede ser: <strong>físico</strong> (golpes, empujones, robo de objetos), <strong>verbal</strong> (insultos, apodos, burlas), <strong>social</strong> (exclusión deliberada, difusión de rumores) y <strong>cibernético</strong> (mensajes ofensivos, fotos humillantes en redes sociales, exclusión de grupos digitales).</p>
+<p>Afecta a tres tipos de personas: la <strong>víctima</strong> (quien sufre el maltrato), el <strong>agresor</strong> (quien lo ejerce, frecuentemente con problemas propios no resueltos) y los <strong>testigos</strong> (quienes lo presencian y cuyo silencio a veces lo prolonga inadvertidamente).</p>
+<p>La buena noticia: el acoso escolar puede prevenirse y detenerse cuando toda la comunidad escolar trabaja unida. Ningún alumno tiene por qué aguantarlo.</p>`)}
+${rcard('02','Lectura · Acción','El poder de ser testigo activo','#6366f1',`
+<p>Cuando presenciamos bullying, tenemos una elección: quedarnos callados o actuar. El silencio, aunque comprensible por el miedo a represalias, funciona como un "permiso" para que el agresor continúe.</p>
+<p>Ser <strong>testigo activo</strong> no significa enfrentarse físicamente al agresor ni ponerse en riesgo. Significa:</p>
+<ul>
+<li>No reírse ni aplaudir las burlas o humillaciones</li>
+<li>Buscar a un adulto de confianza para reportar lo que viste</li>
+<li>Acercarte a la víctima después para preguntarle cómo está</li>
+<li>Invitar a la víctima a actividades grupales para que no se sienta aislada</li>
+<li>En el momento: decir simplemente "para ya, eso no está bien" y alejarse con la víctima</li>
+</ul>
+<p>Los estudios muestran que cuando un solo testigo interviene —de cualquier forma, no necesariamente confrontando al agresor—, el episodio de bullying se detiene en menos de un minuto en la mayoría de los casos.</p>`)}
+${rcard('03','Lectura · Narrativa','La mesa de Emilio','#6366f1',`
+<p>En el comedor de la secundaria, Emilio siempre comía solo. No porque quisiera: los chicos de su salón habían decidido, sin razón aparente, que "Emilio era raro" y que nadie debía sentarse con él.</p>
+<p>Un día, Sofía llegó tarde y el único lugar disponible estaba junto a Emilio. Se sentó un poco incómoda, pero Emilio la recibió con una sonrisa genuina y le preguntó si había visto la película de la que todos hablaban.</p>
+<p>Hablaron durante veinte minutos. Al día siguiente, Sofía eligió sentarse con Emilio deliberadamente. Al tercer día, otros dos compañeros se unieron. Para fin de mes, la "mesa de Emilio" era la más animada del comedor.</p>
+<p>El acoso no siempre se detiene con una confrontación dramática. A veces se detiene con la decisión de dónde te sientas a comer. A veces el acto más poderoso es también el más simple.</p>`)}
+${rcard('04','Lectura · Bienestar','¿Cómo afecta el bullying a quienes lo sufren?','#6366f1',`
+<p>El acoso escolar no es "parte normal" de crecer. Deja huellas reales. Las víctimas de bullying presentan tasas significativamente más altas de depresión, ansiedad, baja autoestima y dificultades académicas. En casos graves, puede contribuir al pensamiento suicida.</p>
+<p>Pero muchos no saben que <strong>los agresores también sufren consecuencias</strong>: mayores tasas de problemas de conducta en la adultez, dificultades en relaciones interpersonales y mayor riesgo de comportamientos antisociales.</p>
+<p>Los testigos que presencian bullying repetidamente también desarrollan ansiedad y sensación de impotencia. Nadie sale sin consecuencias de un ambiente donde el acoso es tolerado o ignorado.</p>
+<p>La recuperación es posible cuando la víctima cuenta con apoyo real: al menos una persona que le crea, que la escuche y que actúe. Ese papel lo puedes jugar tú.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Mi mapa de aliados escolares',d:'Identifica 5 personas (en tu escuela, familia o comunidad) a quienes podrías acudir si fueras víctima o testigo de bullying. Para cada persona escribe: quién es, por qué confiarías en esa persona, y qué te ayudaría a decirle para iniciar la conversación.'},
+  {t:'Guión de intervención como testigo',d:'Escribe el guión detallado de cómo reaccionarías si vieras a un compañero siendo acosado. Incluye: qué dirías al agresor (si es seguro hacerlo), cómo apoyarías a la víctima en ese momento y después, a qué adulto específico informarías y cómo describirías la situación.'},
+  {t:'Diseño de mural de convivencia',d:'Diseña (en texto o boceto) un mural para tu salón o escuela con el tema "Aquí todos pertenecemos y todos importamos". Describe: qué imágenes incluiría, qué mensajes tendría, dónde lo colocarías para mayor impacto y cómo involucrarías a tus compañeros en su creación.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('b1a','Cuestionario de opción múltiple — Acoso escolar',[
+  {q:'¿Qué característica distingue al bullying de un conflicto escolar normal?',opts:['Que ocurre en la escuela','El desequilibrio de poder y la repetición','Que participan muchas personas','Que siempre es físico y visible'],a:1},
+  {q:'¿Cuántos tipos de personas afecta el bullying?',opts:['Solo a la víctima','Solo a la víctima y el agresor','A tres: víctima, agresor y testigos','A toda la escuela por igual'],a:2},
+  {q:'¿Qué ocurre estadísticamente cuando un testigo interviene en un episodio de bullying?',opts:['El bullying se intensifica por el agresivo','Se detiene en menos de un minuto en la mayoría de los casos','El testigo también es atacado','El agresor se arrepiente inmediatamente'],a:1},
+  {q:'¿Qué tipo de bullying usa redes sociales y medios digitales?',opts:['Físico','Verbal','Social','Cibernético'],a:3},
+  {q:'¿Cuál es la forma más simple pero efectiva de apoyo que Sofía mostró hacia Emilio?',opts:['Confrontar a los agresores','Hablar con el director inmediatamente','Elegir sentarse con él para romper su aislamiento','Decirles a sus padres que cambiara de escuela'],a:2}
+])}
+${buildTF('b1b','Cuestionario — Convivencia',[
+  {q:'El silencio de los testigos puede prolongar los episodios de bullying.'},
+  {q:'El bullying es algo normal del desarrollo y todos los jóvenes deben aguantarlo.'},
+  {q:'El acoso cibernético es tan dañino como el bullying físico.'},
+  {q:'Solo la víctima sufre consecuencias del bullying a largo plazo.'},
+  {q:'Un solo testigo que interviene puede detener un episodio de bullying.'}
+])}
+${buildOpen('Preguntas de reflexión — Convivencia y empatía',[
+  '¿Has sido testigo de una situación de acoso en tu escuela? ¿Qué hiciste o qué hubieras querido hacer de manera diferente?',
+  '¿Por qué crees que alguien se convierte en agresor? ¿Eso justifica su comportamiento?',
+  '¿Cómo sería el ambiente en tu escuela si todos los estudiantes fueran testigos activos?'
+])}`,
+2:`
+<div class="sec-head sr"><span class="sec-icon">🛡️</span><span class="sec-title">Proyecto 2° — Bullying: tipos, consecuencias y protocolos</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Análisis','Consecuencias del bullying en la salud mental','#ec4899',`
+<p>El acoso escolar no es "solo cosa de niños". Las víctimas de bullying presentan tasas significativamente mayores de depresión clínica, trastornos de ansiedad, baja autoestima crónica y dificultades académicas sostenidas. En casos graves, es un factor de riesgo para el pensamiento suicida.</p>
+<p>Contrario a lo que muchos creen, los <strong>agresores también sufren consecuencias serias</strong>: mayores tasas de problemas de conducta en la adultez, dificultades para mantener relaciones sanas y mayor probabilidad de involucrarse en comportamientos antisociales. El bullying no "endurece" al agresor: lo daña de otras formas.</p>
+<p>Los <strong>testigos</strong> que presencian bullying repetidamente desarrollan ansiedad, sensación de impotencia y, en algunos casos, culpa por no haber intervenido. El ambiente de toda una escuela se deteriora cuando el bullying se tolera, afectando la concentración, la confianza y la disposición a aprender de todos.</p>
+<p>La recuperación es posible con apoyo adecuado y oportuno. El factor más predictivo de recuperación en víctimas es contar con al menos una persona —familiar, amigo o maestro— que les crea, les escuche y actúe.</p>`)}
+${rcard('02','Lectura · Digital','Ciberbullying: el acoso que no tiene horario','#ec4899',`
+<p>A diferencia del bullying tradicional, que ocurre en espacios físicos y horarios específicos, el ciberbullying puede ocurrir las 24 horas del día, los 7 días de la semana. La víctima no puede retirarse a un "lugar seguro" porque el dispositivo que lleva en el bolsillo puede convertirse en el espacio del ataque.</p>
+<p><strong>Formas más comunes:</strong> mensajes ofensivos o amenazantes por WhatsApp y otras apps, publicación de fotos o videos humillantes sin consentimiento, creación de perfiles falsos para burlarse, exclusión deliberada de grupos digitales y difusión de rumores en redes sociales.</p>
+<p>El anonimato que puede ofrecer internet hace que algunos agresores digan cosas que jamás dirían en persona. Esto no reduce el daño: a veces lo amplifica porque el contenido puede viralizarse y llegar a audiencias inesperadas.</p>
+<p><strong>Qué hacer si eres víctima:</strong> no respondas (alimenta al agresor), guarda evidencia con capturas de pantalla, bloquea al agresor en la plataforma, reporta el contenido a la plataforma, y cuéntalo a un adulto de confianza. No estás solo/a y no es tu culpa.</p>`)}
+${rcard('03','Lectura · Institucional','El protocolo anti-bullying que sí funciona','#ec4899',`
+<p>Las escuelas que reducen significativamente el bullying no lo hacen con carteles en la pared ni discursos esporádicos. Lo hacen con protocolos claros, consistentes y conocidos por toda la comunidad escolar.</p>
+<p><strong>Elementos de un protocolo efectivo:</strong></p>
+<ul>
+<li><strong>Definición clara</strong> de qué se considera bullying (para que no haya ambigüedades)</li>
+<li><strong>Canales de reporte accesibles y confidenciales</strong> (buzones físicos, formularios digitales, personas designadas)</li>
+<li><strong>Respuesta inmediata</strong> ante reportes (el silencio institucional se interpreta como aprobación)</li>
+<li><strong>Consecuencias claras y proporcionales</strong> para quienes hacen bullying</li>
+<li><strong>Apoyo psicológico</strong> disponible para víctimas, agresores y testigos</li>
+</ul>
+<p>El elemento más difícil —y más determinante— es cambiar la <strong>cultura escolar</strong>: lograr que el bullying sea socialmente inaceptable entre los propios estudiantes. Eso no se decreta: se construye con tiempo, educación y liderazgo entre pares.</p>`)}
+${rcard('04','Lectura · Reflexión','¿Dónde está la línea entre broma y bullying?','#ec4899',`
+<p>Una de las preguntas más frecuentes en los talleres sobre bullying es: "¿Cómo sé si estoy siendo víctima de bullying o de una broma pesada?" La respuesta involucra varios elementos.</p>
+<p><strong>Una broma:</strong> las dos partes ríen, es ocasional, si alguien dice "ya para" se detiene inmediatamente, no hay intención de humillar y no hay desequilibrio de poder.</p>
+<p><strong>Bullying:</strong> solo ríe el agresor o el grupo, se repite con la misma víctima, continúa aunque la víctima pida que pare, tiene intención de humillar o excluir, y hay un desequilibrio de poder claro.</p>
+<p>Un principio clave: <strong>quien decide si algo es gracioso es quien lo recibe, no quien lo hace</strong>. Si alguien te dice que algo que le dijiste le dolió, decir "era una broma, no seas exagerado" no resuelve nada. Escuchar y reconocer el daño es más maduro y más efectivo.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Análisis de caso real o ficticio',d:'Lee el siguiente caso y responde de forma detallada: "Ana es excluida sistemáticamente por su grupo de amigas en redes sociales. Le envían mensajes hirientes, la sacan de grupos de WhatsApp y publican memes sobre ella en la cuenta de una de ellas." Identifica: tipo de bullying, actores involucrados, consecuencias posibles para Ana y qué debería hacer cada persona del escenario.'},
+  {t:'Diseño de protocolo escolar anti-bullying',d:'Diseña un protocolo anti-bullying para tu escuela que sea real y aplicable. Incluye: definición de bullying, 3 formas de reporte (una anónima), qué pasos siguen después de un reporte, consecuencias proporcionales para el agresor, apoyo disponible para la víctima, y cómo comunicarías este protocolo a toda la comunidad escolar.'},
+  {t:'Taller de empatía para tu grupo',d:'Diseña una dinámica de 30 minutos para trabajar empatía en tu salón. Incluye: objetivo específico, materiales necesarios, desarrollo paso a paso de la dinámica, cómo manejarías reacciones inesperadas del grupo, y cómo evaluarías si la dinámica tuvo el efecto esperado.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('b2a','Cuestionario de opción múltiple — Bullying avanzado',[
+  {q:'¿Qué hace al ciberbullying especialmente dañino?',opts:['Que usa tecnología','Que puede ocurrir las 24 horas sin espacio seguro para la víctima','Que lo hacen más personas','Que deja evidencias digitales'],a:1},
+  {q:'¿Qué es lo PRIMERO que debes hacer si eres víctima de ciberbullying?',opts:['Responder con insultos para defenderte','No responder, guardar evidencia y reportarlo a un adulto','Eliminar tus redes sociales','Confrontar al agresor en persona'],a:1},
+  {q:'¿Quién decide si algo fue una broma o fue bullying según la lectura?',opts:['El director de la escuela','El agresor, según su intención','Quien lo recibió, no quien lo hizo','Un grupo de compañeros imparciales'],a:2},
+  {q:'¿Qué elemento de un protocolo anti-bullying es el más difícil de lograr?',opts:['Tener buzones de reporte','Cambiar la cultura escolar para que el bullying sea inaceptable entre estudiantes','Aplicar consecuencias al agresor','Contratar psicólogos especializados'],a:1},
+  {q:'¿Qué consecuencias tiene el bullying en los testigos?',opts:['Ninguna, solo los involucrados directos sufren','Ansiedad, impotencia y en algunos casos culpa por no intervenir','Solo refuerza su autoestima','Los hace más fuertes y resilientes'],a:1}
+])}
+${buildTF('b2b','Cuestionario — Ciberbullying y protocolos',[
+  {q:'Los agresores de bullying no sufren consecuencias a largo plazo en su desarrollo.'},
+  {q:'Publicar fotos humillantes de alguien sin su permiso es una forma de ciberbullying.'},
+  {q:'Un protocolo anti-bullying efectivo consiste principalmente en carteles informativos.'},
+  {q:'Las víctimas de bullying pueden recuperarse si cuentan con apoyo real y oportuno.'},
+  {q:'El silencio institucional ante el bullying es interpretado como aprobación por los estudiantes.'}
+])}
+${buildOpen('Preguntas de reflexión — Bullying y responsabilidad',[
+  '¿Crees que tu escuela tiene un protocolo claro y conocido ante el bullying? ¿Qué mejorarías de la situación actual?',
+  '¿Qué responsabilidad tienen las plataformas digitales ante el ciberbullying? ¿Crees que hacen suficiente actualmente?',
+  '¿Cómo distinguirías en un caso real entre una broma pesada y bullying? ¿Qué harías si no estuvieras seguro?'
+])}`,
+3:`
+<div class="sec-head sr"><span class="sec-icon">📢</span><span class="sec-title">Proyecto 3° — Liderazgo estudiantil y activismo anti-bullying</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Liderazgo','Del testigo al líder: activismo estudiantil','#0ea5e9',`
+<p>El activismo estudiantil contra el bullying parte de una idea poderosa: los jóvenes son los más capacitados para entender y transformar la cultura de su escuela. No necesitan que los adultos les digan qué hacer: necesitan espacio, apoyo y herramientas para actuar.</p>
+<p>Los líderes estudiantiles más efectivos no son necesariamente los más populares. Son quienes tienen claridad en sus valores, empatía genuina y disposición a incomodarse cuando algo no está bien. El activismo puede tomar muchas formas: clubes de convivencia, campañas en redes sociales, eventos de sensibilización, mediación entre compañeros, o simplemente ser consistente con los valores que se defienden en el día a día.</p>
+<p>Lo que distingue al activismo genuino del performativo es la <strong>consistencia</strong>: actuar cuando nadie observa, no solo cuando hay audiencia o reconocimiento. Las personas que realmente transforman su entorno son las que mantienen sus valores en los momentos incómodos, no solo en los momentos fáciles.</p>`)}
+${rcard('02','Lectura · Técnica','Mediación entre pares: resolver conflictos sin adultos','#0ea5e9',`
+<p>La mediación entre pares es una técnica donde estudiantes capacitados ayudan a sus compañeros a encontrar soluciones pacíficas a sus disputas, sin intervención adulta en primer instancia. No reemplaza la intervención de adultos en casos graves: es una herramienta complementaria y preventiva.</p>
+<p><strong>El proceso de mediación tiene pasos claros:</strong></p>
+<ul>
+<li>Las partes acuerdan voluntariamente participar (no puede ser forzada)</li>
+<li>El mediador establece reglas: confidencialidad, respeto, hablar en primera persona</li>
+<li>Cada parte expresa su perspectiva sin ser interrumpida</li>
+<li>Se identifican puntos en común y necesidades de ambas partes</li>
+<li>Se construye un acuerdo concreto, verificable y consensuado</li>
+</ul>
+<p>Los programas de mediación entre pares han demostrado reducir los conflictos escolares hasta en un 60% en escuelas donde se implementan. Los estudiantes mediadores desarrollan habilidades de comunicación y liderazgo que les sirven durante toda la vida.</p>`)}
+${rcard('03','Lectura · Lenguaje','El lenguaje que construye y el lenguaje que destruye','#0ea5e9',`
+<p>Las palabras tienen poder real. El lenguaje que usamos cotidianamente puede construir o destruir la autoestima de quienes nos rodean, puede incluir o excluir, puede humanizar o deshumanizar a las personas.</p>
+<p>El <strong>lenguaje de la violencia</strong> no siempre son los insultos evidentes. Puede ser el comentario "de broma" que humilla, el apodo que "nadie se toma en serio" pero que la víctima escucha decenas de veces al día, o el chiste sobre género o apariencia que "todos dicen".</p>
+<p>El <strong>lenguaje de la reparación</strong> incluye: reconocer cuando algo que dijiste causó daño aunque no fuera tu intención, escuchar sin defenderse cuando alguien dice que lo que dijiste le dolió, y cambiar el lenguaje de manera genuina porque entiendes el impacto, no solo para evitar problemas.</p>
+<p>En una cultura escolar sana, el error no es razón para atacar: es una oportunidad de aprender. La diferencia entre una cultura punitiva (castigar el error) y una cultura reparadora (aprender del error) define el ambiente de toda una escuela.</p>`)}
+${rcard('04','Lectura · Derechos','El bullying como violación de derechos','#0ea5e9',`
+<p>El acoso escolar no es solo "portarse mal": en casos graves, puede constituir una violación a los derechos humanos de las víctimas. El derecho a la educación incluye el derecho a estudiar en un ambiente libre de violencia y discriminación.</p>
+<p>En México, la <strong>Ley General de Educación</strong> establece que las escuelas deben garantizar ambientes libres de violencia y tiene mecanismos específicos de sanción cuando esto no ocurre. Los maestros y directivos tienen obligación legal de actuar ante situaciones de bullying conocidas.</p>
+<p>Esto significa que si un estudiante reporta bullying y la escuela no actúa, hay instancias a las que se puede acudir: la Supervisión Escolar, la Secretaría de Educación del estado, o en casos extremos, la Comisión Nacional de Derechos Humanos.</p>
+<p>Conocer tus derechos no es ser "problemático": es ejercer la ciudadanía. Y exigir que se cumplan no es confrontación: es democracia.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Plan de liderazgo anti-bullying personal',d:'Diseña tu plan de liderazgo para los próximos 3 meses. Incluye: 1 acción individual que puedes iniciar esta semana, 1 proyecto grupal que propondrías a tu salón, 1 propuesta de cambio institucional para las autoridades de tu escuela, y cómo medirías el impacto de cada acción concretamente.'},
+  {t:'Campaña en redes sociales',d:'Diseña una campaña anti-bullying para redes sociales. Define: nombre de la campaña y hashtag, 5 publicaciones diferentes (describe el contenido específico de cada una), estrategia de difusión, cómo involucrarías a otros estudiantes como creadores de contenido, y cómo medirías el alcance.'},
+  {t:'Simulación de sesión de mediación',d:'Escribe el guión completo de una sesión de mediación entre dos compañeros en conflicto. Inventa el conflicto (que no sea bullying grave), los personajes y todo el diálogo. El guión debe mostrar correctamente: acuerdo voluntario, establecimiento de reglas, expresión de perspectivas, identificación de puntos comunes y construcción del acuerdo final.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('b3a','Cuestionario de opción múltiple — Liderazgo y derechos',[
+  {q:'¿Qué distingue al activismo genuino del activismo performativo?',opts:['La cantidad de seguidores en redes sociales','La consistencia en los valores cuando nadie está mirando','El uso de carteles y pancartas visibles','Tener aprobación de los maestros'],a:1},
+  {q:'¿Cuánto pueden reducir los conflictos los programas de mediación entre pares?',opts:['10%','30%','60%','100%'],a:2},
+  {q:'¿Quién decide si un comentario fue hiriente, según la lectura sobre lenguaje?',opts:['Quien lo dijo, según su intención','El maestro que lo escucha','Quien lo recibió','El grupo de compañeros'],a:2},
+  {q:'¿Qué obliga la Ley General de Educación a garantizar en las escuelas?',opts:['Uniformes adecuados','Ambientes libres de violencia y discriminación','Calificaciones mínimas para todos','Actividades deportivas semanales'],a:1},
+  {q:'¿Para qué sirve la mediación entre pares como herramienta?',opts:['Para reemplazar completamente la intervención de adultos','Como herramienta complementaria y preventiva para resolver conflictos','Para que los estudiantes manejen casos graves de bullying solos','Para eliminar el reglamento escolar'],a:1}
+])}
+${buildTF('b3b','Cuestionario — Liderazgo estudiantil',[
+  {q:'Solo los estudiantes populares pueden ejercer liderazgo anti-bullying efectivo.'},
+  {q:'La mediación entre pares requiere participación voluntaria de ambas partes.'},
+  {q:'Los chistes sobre apariencia son inofensivos si se dicen con intención de broma.'},
+  {q:'El bullying puede constituir una violación a los derechos humanos de las víctimas.'},
+  {q:'Las escuelas tienen obligación legal de actuar ante situaciones de bullying conocidas.'}
+])}
+${buildOpen('Preguntas de reflexión — Liderazgo y cambio',[
+  '¿Cuál de las formas de activismo anti-bullying te parece más efectiva para tu escuela específicamente? ¿Por qué?',
+  '¿Has dicho algo alguna vez que dañó a alguien sin intención? ¿Cómo lo manejaste o cómo lo manejarías ahora?',
+  '¿Crees posible transformar la cultura de una escuela desde los estudiantes? ¿Qué lo haría posible y qué lo dificultaría?'
+])}`
+  };
+  document.getElementById('tab-bullying').innerHTML=c[g]||'';
+  setTimeout(revealAll,100);
+}
+
+// ══════════════════════════════════════════════════════
+// GÉNERO CONTENT
+// ══════════════════════════════════════════════════════
+function renderGenero(g){
+  const c={
+1:`
+<div class="sec-head sr"><span class="sec-icon">💜</span><span class="sec-title">Proyecto 1° — Igualdad, respeto y diversidad</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Fundamentos','¿Qué significa la igualdad de género?','#6366f1',`
+<p>La <strong>igualdad de género</strong> no significa que hombres y mujeres sean idénticos. Significa que todas las personas, independientemente de su sexo o género, tienen los mismos derechos, oportunidades y dignidad como seres humanos.</p>
+<p>El <strong>sexo biológico</strong> se refiere a características físicas con las que nacemos. El <strong>género</strong> es una construcción social: las ideas de qué significa "ser hombre" o "ser mujer" que aprendemos de la familia, la escuela, los medios de comunicación y la cultura a lo largo de la vida.</p>
+<p>Estas ideas culturales a veces limitan a las personas: los niños aprenden que "los hombres no lloran", las niñas aprenden que deben ser "tranquilas y obedientes". Estas expectativas limitantes se llaman <strong>estereotipos de género</strong> y pueden ser dañinas para todos los géneros.</p>
+<p>La igualdad de género beneficia a toda la sociedad: las comunidades con mayor igualdad reportan menos violencia, mayor desarrollo económico y mejores indicadores de salud para toda su población.</p>`)}
+${rcard('02','Lectura · Sociedad','Los estereotipos que todos hemos aprendido','#6366f1',`
+<p>Desde pequeños, recibimos mensajes sobre cómo debemos ser según nuestro género. Algunos son explícitos: "eso es cosa de niñas" o "los niños no juegan con muñecas". Otros son más sutiles: los colores rosa y azul en todo, las películas donde las mujeres esperan ser rescatadas, los libros donde los hombres resuelven los problemas con fuerza.</p>
+<p><strong>Los estereotipos de género perjudican a todos:</strong></p>
+<ul>
+<li>A los hombres: les enseñan a suprimir emociones, lo que dificulta pedir ayuda y genera mayor aislamiento emocional, tasas de suicidio más altas y problemas de salud mental no atendidos.</li>
+<li>A las mujeres: les enseñan a minimizarse ("no seas tan mandona", "no seas tan intensa"), limitando su confianza, su liderazgo y sus oportunidades.</li>
+</ul>
+<p>Identificar estos mensajes es el primer paso para cuestionarlos. No se trata de eliminar toda diferencia entre personas: se trata de asegurar que ninguna diferencia sea motivo de limitación, exclusión o violencia.</p>`)}
+${rcard('03','Lectura · Narrativa','El equipo de fútbol de Ximena','#6366f1',`
+<p>Ximena llevaba tres años entrenando fútbol con su hermano y sus amigos. Era, por mucho, la mejor del grupo en control de balón y visión de juego.</p>
+<p>Cuando llegó el momento de inscribirse al equipo de la escuela, el entrenador la miró sorprendido. "El equipo es para varones", dijo. "Las niñas no juegan fútbol de la misma manera."</p>
+<p>Ximena no discutió ahí. Fue a casa, habló con sus papás y buscaron juntos el reglamento escolar. No había ninguna regla que excluyera a las chicas.</p>
+<p>La primera semana fue difícil: algunos compañeros no le pasaban el balón. Pero después del primer partido, donde Ximena marcó dos goles decisivos, la actitud del equipo cambió por completo.</p>
+<p>Al final del torneo, el entrenador la llamó aparte. "Me equivoqué", dijo. "Eres la mejor jugadora que he tenido." Ximena sonrió. "Lo sé", respondió. "Solo necesitaba que me dejaras demostrarlo."</p>`)}
+${rcard('04','Lectura · Reflexión','¿Por qué la igualdad también libera a los hombres?','#6366f1',`
+<p>Cuando hablamos de igualdad de género, frecuentemente pensamos en los beneficios para las mujeres. Y son muchos y documentados. Pero la igualdad de género también libera a los hombres de mandatos que los dañan.</p>
+<p>Un mundo con igualdad de género sería uno donde los hombres pueden <strong>llorar sin ser considerados débiles</strong>, pedir ayuda psicológica sin vergüenza, dedicarse a cuidar a sus hijos sin ser juzgados, expresar vulnerabilidad en sus relaciones, y no sentir que su valor como persona depende de cuánto producen o cuánto dominan.</p>
+<p>Las tasas de suicidio en hombres son 3 a 4 veces más altas que en mujeres en la mayoría de los países. Los expertos atribuyen esto, en parte, a los mandatos de masculinidad que dificultan pedir ayuda y expresar sufrimiento. La igualdad de género no es un "privilegio de las mujeres": es una liberación para todas las personas.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Inventario de estereotipos de género',d:'Durante una semana, observa y anota todos los estereotipos de género que encuentres en: publicidad, series o películas, conversaciones familiares, libros de texto, redes sociales. Al final analiza: ¿cuáles limitan a las mujeres? ¿Cuáles limitan a los hombres? ¿Cuál te sorprendió más y por qué?'},
+  {t:'Reescritura de roles de género',d:'Elige una película, serie o cuento conocido donde los roles de género sean muy marcados (el héroe hombre que rescata, la princesa que espera, etc.). Reescribe la escena más importante cambiando los roles. ¿Cómo cambia la historia? ¿Qué te dice eso sobre los estereotipos de la versión original?'},
+  {t:'Poster de igualdad para adolescentes',d:'Diseña (en texto o boceto) un poster para tu salón con el mensaje de igualdad de género. Debe ser atractivo para adolescentes, tener un mensaje positivo (no solo prohibitivo), y mostrar qué gana TODA la sociedad con la igualdad, no solo un género. Describe el concepto visual y el mensaje principal.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('g1a','Cuestionario de opción múltiple — Igualdad de género',[
+  {q:'¿Cuál es la diferencia principal entre sexo y género?',opts:['No existe diferencia real entre ellos','El sexo son características biológicas; el género es una construcción social aprendida','El género es biológico; el sexo es cultural','Solo aplica a la vida adulta'],a:1},
+  {q:'¿Qué son los estereotipos de género?',opts:['Leyes sobre igualdad de trato','Expectativas culturales limitantes sobre cómo deben ser hombres y mujeres','Diferencias físicas innatas entre los sexos','Un tipo específico de violencia'],a:1},
+  {q:'¿Por qué los estereotipos de género también dañan a los hombres?',opts:['No los dañan, solo benefician a algunos','Les dificultan expresar emociones y pedir ayuda, lo que afecta su salud mental','Los hacen más fuertes e independientes','Les dan más derechos y privilegios'],a:1},
+  {q:'¿Qué hizo Ximena cuando el entrenador le dijo que no podía estar en el equipo?',opts:['Se enojó y abandonó el deporte','Buscó el reglamento y demostró que no había regla que la excluyera','Pidió ayuda a sus amigos para presionar','Aceptó la decisión del entrenador'],a:1},
+  {q:'¿Por qué las tasas de suicidio en hombres son más altas que en mujeres según la lectura?',opts:['Los hombres son biológicamente más impulsivos','Los mandatos de masculinidad dificultan pedir ayuda y expresar sufrimiento','Los hombres tienen peores empleos','No existe relación entre género y suicidio'],a:1}
+])}
+${buildTF('g1b','Cuestionario — Estereotipos y igualdad',[
+  {q:'La igualdad de género significa que hombres y mujeres son completamente idénticos.'},
+  {q:'Los estereotipos de género se aprenden desde la infancia a través de la cultura.'},
+  {q:'La igualdad de género solo beneficia a las mujeres, no a los hombres.'},
+  {q:'Los mandatos de masculinidad que prohíben expresar emociones pueden ser dañinos para los hombres.'},
+  {q:'Identificar los estereotipos de género es el primer paso para cuestionarlos y cambiarlos.'}
+])}
+${buildOpen('Preguntas de reflexión — Igualdad y vida cotidiana',[
+  '¿Has sentido alguna vez que no podías hacer algo simplemente porque "es de niño" o "es de niña"? ¿Cómo te sentiste y cómo reaccionaste?',
+  '¿Qué estereotipo de género eliminarías primero si pudieras? ¿Por qué ese en particular?',
+  '¿Crees que la igualdad de género también mejora la vida de los hombres? ¿De qué forma concreta?'
+])}`,
+2:`
+<div class="sec-head sr"><span class="sec-icon">✊</span><span class="sec-title">Proyecto 2° — Violencia de género: reconocer, prevenir, actuar</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Definición','¿Qué es la violencia de género?','#ec4899',`
+<p>La <strong>violencia de género</strong> es cualquier acto de violencia dirigido a una persona por razón de su género, o que afecta desproporcionadamente a personas de un género específico. Aunque puede afectar a cualquier género, las mujeres y niñas la experimentan con mayor frecuencia y severidad.</p>
+<p><strong>Formas de violencia de género:</strong></p>
+<ul>
+<li><strong>Física:</strong> golpes, empujones, lesiones corporales</li>
+<li><strong>Psicológica:</strong> humillaciones, control, amenazas, manipulación emocional</li>
+<li><strong>Sexual:</strong> cualquier contacto sexual sin consentimiento explícito</li>
+<li><strong>Económica:</strong> controlar el dinero de la pareja para crear dependencia</li>
+<li><strong>Digital:</strong> acoso en redes sociales, difusión de imágenes íntimas sin consentimiento</li>
+</ul>
+<p>Una forma especialmente relevante para adolescentes es la <strong>violencia en el noviazgo</strong>. Los mitos de que "los celos son amor" o "si me controla es porque le importo" normalizan la violencia y dificultan que las víctimas la reconozcan como tal.</p>`)}
+${rcard('02','Lectura · Prevención','Señales de alerta en una relación no saludable','#ec4899',`
+<p>No toda violencia en el noviazgo comienza con golpes. Con frecuencia empieza con señales más sutiles que escalan gradualmente. Reconocerlas a tiempo puede marcar una diferencia enorme.</p>
+<p><strong>Señales de alerta de una relación no saludable:</strong></p>
+<ul>
+<li>Tu pareja revisa constantemente tu teléfono o redes sociales sin tu permiso</li>
+<li>Te dice cómo vestirte o con quiénes puedes relacionarte</li>
+<li>Se enoja intensamente cuando pasas tiempo con tu familia o amigos</li>
+<li>Te culpa de todo lo que sale mal en la relación</li>
+<li>Sus cambios de humor son impredecibles y caminas "de puntitas" para no molestarlo/a</li>
+<li>Te humilla en privado o frente a otras personas</li>
+<li>Insiste en avanzar físicamente más de lo que tú quieres, aunque hayas dicho que no</li>
+</ul>
+<p><strong>Mito peligroso:</strong> "el amor lo puede todo". El amor sano no duele repetidamente. Una relación que constantemente te hace sentir asustado/a, disminuido/a o vigilado/a no es amor saludable, aunque tenga momentos bonitos.</p>`)}
+${rcard('03','Lectura · Conceptos','El consentimiento: una conversación necesaria','#ec4899',`
+<p>El <strong>consentimiento</strong> es el acuerdo libre, informado y entusiasta de todas las personas involucradas en una situación. Aplica en muchos contextos, pero es especialmente importante en las relaciones afectivas y físicas.</p>
+<p><strong>Principios clave del consentimiento:</strong></p>
+<ul>
+<li>Se puede dar y retirar en cualquier momento sin consecuencias negativas</li>
+<li>Haber dicho "sí" una vez no significa "sí para siempre"</li>
+<li>El silencio no es consentimiento</li>
+<li>La presión, el miedo o la manipulación anulan el consentimiento</li>
+<li>No puede darse si hay consumo de alcohol u otras sustancias que afecten la capacidad de decidir</li>
+</ul>
+<p>En México, cualquier actividad sexual sin consentimiento es un delito, independientemente de la relación entre las personas involucradas.</p>
+<p>Hablar de consentimiento no "arruina el momento": construye relaciones basadas en respeto mutuo. Las personas que practican el consentimiento explícito reportan relaciones más satisfactorias y con menor conflicto.</p>`)}
+${rcard('04','Lectura · Información','Líneas y recursos de ayuda en México','#ec4899',`
+<p>Si tú o alguien que conoces está viviendo violencia de género, existen recursos de apoyo disponibles en México:</p>
+<ul>
+<li><strong>Línea de la Mujer:</strong> 800 911 2000 (gratuita, 24 horas)</li>
+<li><strong>INMUJERES:</strong> orientación sobre violencia de género y derechos</li>
+<li><strong>Fiscalía o Ministerio Público:</strong> para denunciar actos de violencia</li>
+<li><strong>Centros de Justicia para las Mujeres:</strong> atienden casos de violencia intrafamiliar y de género</li>
+<li><strong>DIF municipal:</strong> apoyo a menores en situaciones de riesgo</li>
+</ul>
+<p>Reportar la violencia no es traicionar a tu pareja o familiar: es protegerte a ti y posiblemente a otras personas. La violencia no desaparece sola: tiende a escalar con el tiempo si no se interrumpe.</p>
+<p>Si eres joven y vives violencia, también puedes hablar con un maestro, orientador o cualquier adulto de confianza en tu escuela. No estás solo/a.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Semáforo de relaciones',d:'Crea un "semáforo de relaciones". En VERDE escribe 5 características de una relación de pareja saludable. En AMARILLO, 5 señales de alerta que indican que algo puede no estar bien. En ROJO, 5 situaciones que definitivamente indican violencia en la relación y que requieren buscar ayuda inmediata. Sé específico con ejemplos concretos.'},
+  {t:'Análisis crítico de medios',d:'Analiza 3 canciones populares, películas o series que tengas identificadas y examina cómo retratan las relaciones amorosas. Para cada una responde: ¿muestra señales de relación sana o insana? ¿normaliza los celos, el control o la posesividad como formas de amor? ¿qué mensaje transmite a los jóvenes sobre cómo deben ser las relaciones?'},
+  {t:'Guía de recursos de apoyo',d:'Investiga qué instituciones o líneas de apoyo existen en México para víctimas de violencia de género. Crea una guía de recursos con: nombre de la institución, a quién atiende, número de contacto, tipo de apoyo que ofrece, y si está disponible en tu estado o municipio. Esta guía puede compartirse con compañeros y puede salvar vidas.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('g2a','Cuestionario de opción múltiple — Violencia de género',[
+  {q:'¿Cuál de estos es un ejemplo de violencia psicológica en el noviazgo?',opts:['Un golpe físico directo','Humillar a la pareja frente a amigos repetidamente','No contestar los mensajes rápido','Llegar tarde a una cita'],a:1},
+  {q:'¿Cuál es un mito peligroso sobre las relaciones de pareja?',opts:['El amor sano no duele repetidamente','Los celos son una señal de amor y compromiso','El consentimiento se puede retirar','Hay múltiples formas de violencia en el noviazgo'],a:1},
+  {q:'¿Qué es el consentimiento en una relación?',opts:['Un documento legal que deben firmar los menores','El acuerdo libre, informado y entusiasta de todas las personas involucradas','La decisión tomada por una persona por las dos','Un requisito solo para relaciones físicas entre adultos'],a:1},
+  {q:'¿Qué anula el consentimiento según la lectura?',opts:['Que ambas personas hablen claramente antes','La presión, el miedo o la manipulación','Que la persona haya dado su consentimiento previamente','Que sea la primera vez en esa situación'],a:1},
+  {q:'¿Qué tipo de violencia implica difundir imágenes íntimas sin permiso?',opts:['Violencia exclusivamente física','Violencia económica','Violencia digital o cibernética','Violencia psicológica leve'],a:2}
+])}
+${buildTF('g2b','Cuestionario — Relaciones y consentimiento',[
+  {q:'El silencio de la pareja equivale a dar consentimiento.'},
+  {q:'La violencia en el noviazgo frecuentemente comienza con señales sutiles antes de escalar.'},
+  {q:'Si tu pareja controla con quiénes te relacionas, es señal de que te quiere y te protege.'},
+  {q:'El consentimiento dado una vez no puede retirarse en situaciones posteriores.'},
+  {q:'La violencia de género puede manifestarse de forma física, psicológica, sexual, económica y digital.'}
+])}
+${buildOpen('Preguntas de reflexión — Relaciones sanas y violencia',[
+  '¿Cómo distinguirías una relación de noviazgo sana de una que no lo es? ¿Qué criterios usarías?',
+  '¿Por qué crees que es difícil para muchas personas reconocer que están viviendo violencia en su relación?',
+  '¿Qué le dirías a un/a amigo/a que te confesara que su pareja lo/la golpeó por primera vez pero que "promete que no lo hará de nuevo"?'
+])}`,
+3:`
+<div class="sec-head sr"><span class="sec-icon">⚖️</span><span class="sec-title">Proyecto 3° — Derechos, justicia y construcción de igualdad</span></div>
+<div class="content-stack">
+${rcard('01','Lectura · Marco legal','Los derechos que ya tenemos — Marco legal en México','#0ea5e9',`
+<p>La igualdad de género no es solo un ideal: es un derecho reconocido por ley. México ha firmado múltiples tratados internacionales y cuenta con legislación interna que prohíbe la discriminación por género y obliga al Estado a prevenir, investigar y sancionar la violencia de género.</p>
+<p>La <strong>Ley General de Acceso de las Mujeres a una Vida Libre de Violencia</strong> define los tipos de violencia de género y establece responsabilidades institucionales concretas. La <strong>Alerta de Violencia de Género</strong> es un mecanismo de emergencia que se activa cuando los feminicidios en una región alcanzan niveles críticos.</p>
+<p>Internacionalmente, la <strong>CEDAW</strong> (Convención sobre Eliminación de Discriminación contra la Mujer) y la <strong>Convención de Belém do Pará</strong> obligan a México a garantizar la igualdad y proteger a las mujeres de la violencia.</p>
+<p>Conocer estos derechos es el primer paso para ejercerlos y para exigir que se cumplan cuando las instituciones fallan.</p>`)}
+${rcard('02','Lectura · Género','Masculinidades sanas: repensar qué significa ser hombre','#0ea5e9',`
+<p>Hablar de violencia de género requiere hablar también de los hombres: no como agresores inevitables, sino como personas que también son afectadas por los mandatos de género y que tienen un papel fundamental en la construcción de una sociedad más igualitaria.</p>
+<p>Los <strong>mandatos de la masculinidad tradicional</strong> exigen que los hombres sean fuertes, proveedores, invulnerables, que no expresen "emociones débiles" y que resuelvan conflictos con dominación. Estos mandatos dañan a los hombres: los aíslan emocionalmente, elevan sus tasas de suicidio, acortan su esperanza de vida y los empujan a resolver conflictos con violencia.</p>
+<p>Las <strong>masculinidades sanas</strong> son posibles y están creciendo: hombres que expresan sus emociones sin vergüenza, que construyen relaciones igualitarias, que cuidan sin dominar, que reconocen sus privilegios y trabajan para cambiar las estructuras injustas.</p>
+<p>Las generaciones jóvenes tienen una oportunidad única: construir un modelo diferente de ser hombre que los libere también a ellos. El feminismo no es el "enemigo de los hombres": es también su aliado.</p>`)}
+${rcard('03','Lectura · Movimiento social','Feminismo: qué es y qué no es','#0ea5e9',`
+<p>El feminismo es probablemente uno de los movimientos sociales más malentendidos. A partir de definiciones distorsionadas, muchas personas lo rechazan sin conocer realmente de qué se trata.</p>
+<p><strong>El feminismo es:</strong> el movimiento político, social y filosófico que busca la igualdad de derechos y oportunidades entre todas las personas, independientemente de su género. No busca que las mujeres sean superiores a los hombres.</p>
+<p><strong>El feminismo NO es:</strong> odiar a los hombres, creer que las mujeres son mejores, ignorar los problemas que también afectan a los hombres, ni una ideología extrema o radical.</p>
+<p>El <strong>feminismo interseccional</strong> reconoce que las mujeres no son un grupo homogéneo: una mujer indígena, pobre y rural enfrenta formas de discriminación muy distintas a una mujer urbana, blanca y de clase alta. La lucha por la igualdad debe considerar estas intersecciones para ser genuinamente incluyente.</p>
+<p>Hoy, más hombres se identifican como aliados o como feministas. Entienden que la igualdad los libera también a ellos de los mandatos que los dañan.</p>`)}
+${rcard('04','Lectura · Historia','Las mujeres que cambiaron México','#0ea5e9',`
+<p>La historia del movimiento por los derechos de las mujeres en México está llena de figuras valientes que enfrentaron su tiempo.</p>
+<p><strong>Sor Juana Inés de la Cruz</strong> (siglo XVII): primera escritora y pensadora feminista de América, defendió el derecho de las mujeres al conocimiento cuando era prácticamente impensable.</p>
+<p><strong>Hermila Galindo</strong> (1886-1954): fundó el primer periódico feminista de México, fue delegada al Congreso Constituyente de 1917 y exigió el derecho al voto femenino décadas antes de que se lograra.</p>
+<p><strong>Elvia Carrillo Puerto</strong> (1878-1968): pionera del feminismo en el sureste mexicano, promovió la educación sexual y los derechos reproductivos de las mujeres indígenas y campesinas.</p>
+<p>En 1953, las mujeres mexicanas obtuvieron el derecho al voto. Décadas de lucha de muchas mujeres anónimas hicieron posible un derecho que hoy damos por sentado. Su historia nos recuerda que los derechos se conquistan y se cuidan.</p>`)}
+</div>
+<div class="divider">Actividades de proyecto</div>
+${buildActs([
+  {t:'Análisis del marco legal',d:'Investiga la Ley General de Acceso de las Mujeres a una Vida Libre de Violencia. Responde: ¿qué tipos de violencia define? ¿qué instituciones tienen responsabilidades? ¿qué mecanismos existen para denunciar? ¿consideras que esta ley se aplica efectivamente en tu comunidad? Argumenta con ejemplos concretos que conozcas o hayas investigado.'},
+  {t:'Foro de debate escolar',d:'Organiza o diseña un foro de debate escolar sobre: "¿Es el feminismo necesario en México hoy?" Define: reglas del debate, argumentos a favor (aunque no los compartas), argumentos en contra, 5 preguntas que generarías para provocar reflexión, y cómo moderarías para que el debate sea respetuoso, informado y productivo.'},
+  {t:'Proyecto de cambio comunitario',d:'Diseña un proyecto concreto de promoción de igualdad de género para tu escuela o comunidad. Incluye: diagnóstico (qué problema específico de desigualdad existe), objetivo medible, 3 acciones concretas con responsables y fechas, aliados que necesitarías, recursos necesarios y cómo evaluarías el impacto a 6 meses.'}
+])}
+<div class="divider">Cuestionarios</div>
+${buildMC('g3a','Cuestionario de opción múltiple — Derechos y feminismo',[
+  {q:'¿Qué es el feminismo según la lectura?',opts:['Un movimiento que busca que las mujeres sean superiores','Un movimiento que busca igualdad de derechos y oportunidades entre géneros','Una ideología política de izquierda radical','Un movimiento exclusivo para mujeres'],a:1},
+  {q:'¿Qué son los "mandatos de la masculinidad tradicional"?',opts:['Leyes específicas sobre el comportamiento masculino','Expectativas culturales que exigen a los hombres ser fuertes, invulnerables y dominantes','Programas de educación para hombres jóvenes','Derechos adicionales reconocidos para los hombres'],a:1},
+  {q:'¿Qué es la Alerta de Violencia de Género?',opts:['Una campaña publicitaria','Un mecanismo de emergencia que se activa cuando los feminicidios alcanzan niveles críticos','Una línea telefónica de apoyo','Un tipo específico de denuncia penal'],a:1},
+  {q:'¿Qué significa que el feminismo sea "interseccional"?',opts:['Que aplica en intersecciones de calles','Que reconoce que las mujeres enfrentan formas diferentes de discriminación según su origen, clase y otras características','Que mezcla varias ideologías políticas','Que trabaja en colaboración con otras causas sociales'],a:1},
+  {q:'¿En qué año obtuvieron las mujeres mexicanas el derecho al voto?',opts:['1917','1934','1953','1968'],a:2}
+])}
+${buildTF('g3b','Cuestionario — Derechos y construcción de igualdad',[
+  {q:'El feminismo busca que las mujeres tengan más derechos que los hombres.'},
+  {q:'Los mandatos de masculinidad tradicional pueden ser dañinos para los propios hombres.'},
+  {q:'La Alerta de Violencia de Género se activa cuando los feminicidios alcanzan niveles críticos.'},
+  {q:'Todas las mujeres enfrentan exactamente las mismas formas de discriminación sin importar su origen.'},
+  {q:'Los hombres pueden ser aliados activos del feminismo y beneficiarse también de la igualdad de género.'}
+])}
+${buildOpen('Preguntas de reflexión — Derechos y construcción de futuro',[
+  '¿Cambió en algo tu perspectiva sobre el feminismo después de leer la lectura? ¿Por qué sí o por qué no?',
+  '¿Qué mandato de la masculinidad tradicional crees que causa más daño hoy en tu generación? ¿Qué alternativa propondrías?',
+  '¿Qué harías tú, concretamente como estudiante de tercer grado, para contribuir a una cultura de mayor igualdad en tu escuela esta semana?'
+])}`
+  };
+  document.getElementById('tab-genero').innerHTML=c[g]||'';
+  setTimeout(revealAll,100);
+}
+</script>
+</body>
+</html>
